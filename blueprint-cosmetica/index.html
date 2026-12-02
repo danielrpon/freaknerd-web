@@ -14,7 +14,7 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:url" content="https://freaknerd.co/blueprint-cosmetica/">
 <meta property="og:title" content="Blueprint de marca cosmética · freaknerd">
-<meta property="og:description" content="El plan de tu marca lo construye tu equipo, en 5 sesiones y con método de consumo masivo.">
+<meta property="og:description" content="Ayudamos a tu equipo a construir el plan de marca, en 5 sesiones y con método de consumo masivo.">
 <meta property="og:image" content="https://freaknerd.co/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -251,6 +251,21 @@
   .js .reveal { opacity: 0; transform: translateY(10px); }
   .js .reveal.in { opacity: 1; transform: none; transition: opacity var(--fn-dur-reveal) var(--fn-ease), transform var(--fn-dur-reveal) var(--fn-ease); }
   @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+  /* ---------- quiénes acompañan ---------- */
+  .team { display: grid; gap: 44px; margin-top: 44px; }
+  @media (min-width: 761px) { .team { grid-template-columns: repeat(2, 1fr); gap: 44px; } }
+  .member { display: grid; grid-template-columns: 132px 1fr; column-gap: var(--fn-u); grid-template-areas: "img who" "img bio"; grid-template-rows: auto 1fr; align-items: start; }
+  .member img { grid-area: img; display: block; width: 132px; height: 132px; object-fit: cover; border: 1px solid var(--fn-filete); }
+  .member .who { grid-area: who; margin-bottom: 11px; }
+  .member h3 { font-size: 18px; line-height: 22px; letter-spacing: -0.02em; margin-bottom: 0; }
+  .member .role { display: block; font-family: var(--fn-mono); font-weight: 500; font-size: var(--fn-mono-size); line-height: 22px; letter-spacing: var(--fn-track-mono); text-transform: uppercase; color: var(--fn-piedra-osc); }
+  .member .bio { grid-area: bio; margin: 0; font-weight: 400; max-width: none; }
+  @media (max-width: 640px) {
+    .member { grid-template-columns: 88px 1fr; grid-template-areas: "img who" "bio bio"; row-gap: 0; }
+    .member img { width: 88px; height: 88px; }
+    .member .who { align-self: center; margin-bottom: 0; }
+    .member .bio { margin-top: 22px; }
+  }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -273,7 +288,7 @@
   <section class="hero" aria-labelledby="t-hero">
     <div class="wrap hero-in">
       <div>
-        <h1 id="t-hero">El plan de tu marca lo construye <span class="sel">tu equipo</span></h1>
+        <h1 id="t-hero">Ayudamos a <span class="sel">tu equipo</span> a construir el plan de marca</h1>
         <p class="lead"><b>Blueprint de marca cosmética</b> es un programa de cinco sesiones para marcas de perfumería: tu equipo decide dónde juega cada marca, por qué gana ahí y con qué iniciativas lo va a probar. <b>Con o sin estudios de mercado</b>, según las capacidades de cada marca: partimos de tus ventas, de lo que se ve en el mercado y de un método que viene del consumo masivo.</p>
         <div class="cta">
           <a class="btn" href="https://wa.me/573117191394?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20del%20Blueprint%20de%20marca%20cosm%C3%A9tica." target="_blank" rel="noopener noreferrer">Hablemos de tu marca <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
@@ -341,9 +356,9 @@
         <figcaption>
           <div class="rueda-pie">
             <div class="leyenda mono"><span><i class="m"></i>Tus marcas</span><span><i class="c"></i>Competencia</span><span><i class="h"></i>Hueco</span></div>
-            <span class="mono dim">Ejemplo ilustrativo</span>
+            <span class="mono dim">Ejemplo ilustrativo · Clasificación basada en Michael Edwards</span>
           </div>
-          <p class="lectura" id="lectura" aria-live="polite"><b>Floral ámbar</b> · azahar, especias dulces. Nadie de tu categoría juega aquí todavía. Toca otra subfamilia para leerla.</p>
+          <p class="lectura" id="lectura" aria-live="polite"><b>Floral ámbar</b> · azahar, especias dulces. Ninguna de las marcas de este ejemplo juega aquí. Toca otra subfamilia para ver qué la define.</p>
         </figcaption>
       </figure>
     </div>
@@ -355,7 +370,7 @@
       <ul class="dolores">
         <li class="reveal"><b>Lanzas, cambias precios y entras a canales</b> con intuición y con lo que hace la competencia.</li>
         <li class="reveal"><b>Tus marcas se parecen entre sí</b> y nadie puede decir, con el mismo criterio, para quién es cada una.</li>
-        <li class="reveal">No siempre hay presupuesto para un estudio de mercado, y <b>probar con producto ya es una inversión</b>: el lote mínimo cuesta.</li>
+        <li class="reveal">No siempre hay presupuesto para un estudio de mercado, y <b>probar con producto ya es una inversión</b>: el proveedor pide un lote mínimo.</li>
         <li class="reveal"><b>Un plan hecho por fuera termina en un cajón:</b> tu equipo no lo construyó y no lo defiende.</li>
       </ul>
     </div>
@@ -367,9 +382,9 @@
       <p class="lead dim reveal">Dos horas cada una: primero el concepto, y enseguida lo aplicamos a tus marcas frente a tu equipo.</p>
       <ol class="sesiones">
         <li class="reveal"><h3><span class="n">1</span> El mapa de la categoría</h3><p>Tu equipo ordena la categoría según cómo compra la gente: para mí o para regalar, uso diario u ocasión especial.</p><span class="deja mono">Contexto · deja: el mapa de espacios</span></li>
-        <li class="reveal"><h3><span class="n">2</span> Un cliente con cara</h3><p>Cada espacio queda con un perfil: qué lo mueve, qué lo frena y qué comparte con los demás.</p><span class="deja mono">Audiencia · deja: un perfil por espacio</span></li>
+        <li class="reveal"><h3><span class="n">2</span> Quién compra en cada espacio</h3><p>Cada espacio queda con un perfil: qué lo mueve, qué lo frena y qué comparte con los demás.</p><span class="deja mono">Audiencia · deja: un perfil por espacio</span></li>
         <li class="reveal"><h3><span class="n">3</span> Cada perfume en su lugar</h3><p>Qué referencias hacen el volumen y cuáles el valor, en qué espacio vende cada una y dónde se pisan tus marcas.</p><span class="deja mono">Portafolio · deja: la ficha por perfume</span></li>
-        <li class="reveal"><h3><span class="n">4</span> Un espacio por marca</h3><p>La rueda olfativa, la competencia y el precio a la vista. Los huecos del mapa son las oportunidades.</p><span class="deja mono">Dónde jugar · deja: precio frente a valor</span></li>
+        <li class="reveal"><h3><span class="n">4</span> Las opciones de cada marca</h3><p>La rueda olfativa, la competencia y el precio a la vista. Los huecos del mapa son oportunidades.</p><span class="deja mono">Dónde jugar · deja: 2 o 3 opciones de dónde jugar</span></li>
         <li class="reveal"><h3><span class="n">5</span> Historia, iniciativas e indicador</h3><p>Cada marca sale con por qué gana en su espacio y sus iniciativas, cada una con dueño, fecha y meta.</p><span class="deja mono">Cómo ganar · deja: el resumen y las iniciativas</span></li>
       </ol>
       <div class="tarea reveal"><p><b>Entre sesiones hay tarea, y es corta:</b> usa lo que ya tienes. Tus ventas por referencia, lo que tu equipo escucha en tienda y los perfumes de tu competencia.</p></div>
@@ -384,13 +399,13 @@
           <article class="ficha" aria-label="Resumen de marca, ejemplo ilustrativo">
             <div class="ficha-h"><span class="mono">Resumen de marca · Marca X</span><span class="mono ej">Ejemplo ilustrativo</span></div>
             <div class="fila"><span class="mono">Dónde juega</span><p class="big">Regalo para una ocasión especial</p></div>
-            <div class="fila"><span class="mono">Por qué gana ahí</span><p>Un frasco y una historia que se regalan con orgullo, a un precio por debajo de la marca internacional que juega en el mismo espacio.</p></div>
+            <div class="fila"><span class="mono">Por qué gana ahí</span><p>Un frasco y una historia que se regalan con orgullo, a un precio por debajo de su competidor de referencia.</p></div>
           </article>
           <div class="inic" role="table" aria-label="Iniciativas de la marca, ejemplo ilustrativo">
             <div class="inic-r inic-h" role="row"><span role="columnheader">Iniciativa</span><span role="columnheader">Dueño</span><span role="columnheader">Cuándo</span><span role="columnheader">Meta</span></div>
-            <div class="inic-r" role="row"><span role="cell"><b>Producto ·</b> validar el olfativo con un focus group antes de producir</span><span role="cell">Mercadeo</span><span role="cell">Mes 1</span><span role="cell">Gana el olfativo con más intención de compra</span></div>
-            <div class="inic-r" role="row"><span role="cell"><b>Precio y promoción ·</b> set de regalo para la temporada alta</span><span role="cell">Comercial</span><span role="cell">Mes 3</span><span role="cell">Unidades del set frente a la meta escrita antes de lanzar</span></div>
             <div class="inic-r" role="row"><span role="cell"><b>Comunicación ·</b> la historia del perfume en el punto de venta</span><span role="cell">Mercadeo</span><span role="cell">Mes 2</span><span role="cell">Venta de la referencia en tienda frente al mes anterior</span></div>
+            <div class="inic-r" role="row"><span role="cell"><b>Precio y promoción ·</b> set de regalo para la temporada alta</span><span role="cell">Comercial</span><span role="cell">Mes 3</span><span role="cell">Unidades del set frente a la meta escrita antes de lanzar</span></div>
+            <div class="inic-r" role="row"><span role="cell"><b>Producto ·</b> un formato más pequeño, pensado para regalar</span><span role="cell">Mercadeo</span><span role="cell">Mes 6</span><span role="cell">Unidades del formato frente a la meta escrita antes de lanzar</span></div>
           </div>
         </div>
         <div>
@@ -432,6 +447,30 @@
     </div>
   </section>
 
+  <section id="equipo" aria-labelledby="t-equipo">
+    <div class="wrap">
+      <h2 id="t-equipo" class="reveal">Quiénes <span class="or">acompañan</span></h2>
+      <div class="team">
+        <article class="member reveal">
+          <img src="../assets/p-daniel.jpg?v=2026-09-27" alt="Daniel Restrepo" width="132" height="132">
+          <div class="who">
+            <h3>Daniel Restrepo</h3>
+            <span class="role">Madurez digital / Analítica / Automatización con IA</span>
+          </div>
+          <p class="bio">Fue gerente general de una compañía de fragancias, a cargo de la caja, el inventario y el equipo. Antes, marketing regional para media Latinoamérica en una multinacional de belleza.</p>
+        </article>
+        <article class="member reveal">
+          <img src="../assets/p-mathias.jpg" alt="Mathias Rommel" width="132" height="132">
+          <div class="who">
+            <h3>Mathias Rommel</h3>
+            <span class="role">Estrategia comercial / Portafolio / Perfumería</span>
+          </div>
+          <p class="bio">Más de 12 años en marketing de una multinacional de belleza, los últimos como gerente regional de perfumería y regalos para seis mercados de Hispanoamérica. Trae arquitectura de portafolio, precios regionales y relanzamiento de marcas, y ha formado equipos para ejecutar lo que se planea.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="preguntas" aria-labelledby="t-faq">
     <div class="wrap">
       <h2 id="t-faq" class="reveal">Lo que suelen preguntarnos</h2>
@@ -439,7 +478,7 @@
         <details><summary>¿Necesito un estudio de mercado para empezar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>No. Si tu marca ya tiene estudios, paneles o datos de terceros, los usamos. Si no, tratamos cada decisión como una hipótesis y la ponemos a prueba con tus ventas, los precios y las reseñas que están a la vista y el criterio de tu equipo. Lo que no se puede saber así te lo decimos, y si después quieres una encuesta o un panel, se suma como módulo aparte.</p></details>
         <details><summary>¿Quién de mi equipo debe participar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Quienes toman y ejecutan las decisiones de marca: gerencia, mercadeo y comercial. Recomendamos que la persona de mercadeo esté en las 5 sesiones. Tu perfumista, o la de tu casa de fragancias, valida la ubicación en la rueda olfativa.</p></details>
         <details><summary>¿Qué información tengo que entregar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>El listado de tus perfumes con precio y canal, y tu venta mensual por referencia con los descuentos. No pedimos costos ni márgenes en el programa base. Tu información es confidencial y no sale del proyecto.</p></details>
-        <details><summary>¿Sirve si mi marca no es de perfumería? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Por ahora el programa es para perfumería. Estamos preparando la versión para cuidado de la piel, cuidado del cabello y maquillaje: cambia una pieza, el mapa de producto. Si te interesa, escríbenos y te contamos cuando esté lista.</p></details>
+        <details><summary>¿Sirve si mi marca no es de perfumería? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>No. El programa es para perfumería y solo para perfumería: preferimos ser expertos en una categoría que saber un poco de todas. Es donde tenemos trayectoria y donde la compra se decide más por lo que el perfume dice de quien lo usa que por su ficha técnica.</p></details>
         <details><summary>¿Qué pasa cuando termina el programa? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Tu equipo queda con el plan, las plantillas y dos rutinas para seguir generando datos. Si después quieres confirmar algo con una encuesta o un panel, el plan se actualiza, no se rehace.</p></details>
       </div>
     </div>
@@ -477,7 +516,7 @@
     if (activo) activo.classList.add('on');
     var hueco = g.classList.contains('hueco');
     lectura.innerHTML = '<b>' + g.dataset.n + '</b> · ' + g.dataset.t.toLowerCase() + '. ' +
-      (hueco ? 'Nadie de tu categoría juega aquí todavía.' : 'Familia ' + g.dataset.f.toLowerCase() + '.');
+      (hueco ? 'Ninguna de las marcas de este ejemplo juega aquí.' : 'Familia ' + g.dataset.f.toLowerCase() + '.');
   }
   gajos.forEach(function (g) {
     g.addEventListener('pointerenter', function () { leer(g); });
