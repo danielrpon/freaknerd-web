@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blueprint de marca cosmética · freaknerd</title>
-<meta name="description" content="Programa de 5 sesiones para marcas de perfumería: tu equipo decide dónde juega cada marca, por qué gana ahí y con qué iniciativas lo va a probar, con o sin estudios de mercado.">
+<meta name="description" content="Programa de cinco sesiones de 2 horas, en tres meses, para marcas de perfumería: tu equipo dibuja el tablero de la categoría, ubica la huella de cada marca frente a la competencia y decide la jugada con la que gana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:url" content="https://freaknerd.co/blueprint-cosmetica/">
 <meta property="og:title" content="Blueprint de marca cosmética · freaknerd">
-<meta property="og:description" content="Ayudamos a tu equipo a construir el plan de marca, en 5 sesiones y con método de consumo masivo.">
+<meta property="og:description" content="Tu perfume ya huele bien. Falta decidir dónde gana. Cinco sesiones para que tu equipo arme el plano de la partida.">
 <meta property="og:image" content="https://freaknerd.co/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -25,8 +25,9 @@
 <style>
   /* Blueprint de marca cosmética · página de producto. Hereda la identidad v2
      (manual de marca v2.1): crema para leer, piedra al cerrar, módulo de 22 px.
-     Celdas naranjas rellenas en la página: el gajo «hueco» de la rueda y la
-     celda del cierre. La celda seleccionada del titular es la de borde. */
+     Naranja solo para la acción y el espacio libre: el espacio donde nadie juega
+     en el tablero, el gajo hueco de la rueda (sesión 4) y la celda del cierre.
+     La celda seleccionada del titular es la de borde. */
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -87,7 +88,7 @@
   @media (max-width: 760px) { .topbar nav .opt { display: none; } }
   @media (max-width: 640px) { .wm { font-size: 24px; } .topbar { height: 66px; } html { scroll-padding-top: 66px; } }
 
-  /* ---------- hero: la rueda primero ---------- */
+  /* ---------- hero: el tablero primero ---------- */
   .hero { border-top: 0; padding-block: 66px 88px; position: relative; overflow: hidden; }
   .hero::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -95,70 +96,127 @@
     background-size: var(--fn-celda-web) var(--fn-celda-web);
     -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent);
   }
-  .hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 44px; align-items: center; }
+  .hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 10fr); grid-template-areas: "txt fig" "nota fig"; gap: 0 66px; align-items: center; }
+  .hero-in > .h-txt { grid-area: txt; align-self: end; }
+  .hero-in > .tb-box { grid-area: fig; }
+  .hero-in > .nota { grid-area: nota; align-self: start; }
   .hero h1 { font-size: clamp(40px, 3.9vw, 54px); line-height: 1.12; }
+  .lead mark.eq { white-space: nowrap; background: var(--fn-naranja-tinte); color: var(--fn-pizarra); font-weight: 900; padding: 0 .14em; }
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 33px; margin-top: 44px; }
-  .rueda-box { position: relative; }
-  @media (min-width: 1100px) { .rueda-box { margin-right: -66px; } }
+  .nota { margin: 33px 0 0; padding-top: 11px; border-top: 1px solid var(--fn-filete); font-size: 15px; line-height: 22px; color: var(--fn-piedra-osc); max-width: 52ch; }
+  .nota b { color: var(--fn-pizarra); font-weight: 700; }
+
+  /* el tablero: panel azul, espacios punteados, tus fichas en naranja y la competencia en blanco */
+  .tb-box { position: relative; }
+  .tb { width: 100%; height: auto; display: block; }
+  .tb-fondo { fill: var(--fn-azul); }
+  .tb .cs { fill: #fff; fill-opacity: .05; }
+  .tb .ln { stroke: var(--fn-crema); stroke-opacity: .28; stroke-width: 1; fill: none; }
+  .tb .borde { fill: none; stroke: var(--fn-crema); stroke-width: 2; }
+  .tb .z { fill: rgba(244,239,230,0); stroke: rgba(244,239,230,.8); stroke-width: 1.3; stroke-dasharray: 6 5; cursor: pointer; outline: none; pointer-events: all; transition: fill var(--fn-dur-hover) ease, stroke var(--fn-dur-hover) ease; }
+  .tb .z.act { fill: rgba(244,239,230,.16); stroke: var(--fn-crema); stroke-width: 2; }
+  .tb .z.hueco { fill: rgba(255,74,28,.18); stroke: var(--fn-naranja); stroke-width: 2.2; }
+  .tb .z.hueco.act { fill: rgba(255,74,28,.34); }
+  .tb .z:focus-visible { stroke: #fff; stroke-width: 3; stroke-dasharray: none; }
+  .tb .zl { font: 500 12px var(--fn-mono); letter-spacing: 1px; fill: var(--fn-crema); pointer-events: none; }
+  .tb .pz, .tb .dest, .tb .jg { pointer-events: none; }
+  .tb .pc g { fill: var(--fn-crema); stroke: #1B2F66; }
+  .tb .pm g { fill: var(--fn-naranja); stroke: #7A2509; }
+  .tb .dest g { fill: none; stroke: var(--fn-naranja); }
+  .tb .jg { fill: none; stroke: var(--fn-naranja); stroke-width: 2.2; stroke-dasharray: 6 4; stroke-linecap: round; }
+  .tb .jg1 { stroke-width: 3; stroke-dasharray: none; }
+  .tb .punta { fill: var(--fn-naranja); }
+  .tb-pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 11px 22px; margin-top: 15px; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--fn-piedra-osc); }
+  .leyenda span { display: inline-flex; align-items: center; gap: 8px; }
+  .leyenda svg { width: 12px; height: 18px; flex: none; }
+  .leyenda .pm-l { fill: var(--fn-naranja); stroke: #7A2509; stroke-width: 2.4; }
+  .leyenda .pc-l { fill: #fff; stroke: #1B2F66; stroke-width: 2.4; }
+  .leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+  .leyenda .h { border-radius: 0; background: var(--fn-naranja); }
+  .tb-pie .leyenda .h { background: rgba(255,74,28,.18); border: 2px dashed var(--fn-naranja); width: 14px; height: 14px; }
+  .lectura { min-height: 66px; margin: 11px 0 0; padding: 11px 0 0; border-top: 1px solid var(--fn-filete); max-width: none; }
+  .lectura b { font-weight: 900; }
+  /* movimiento, una sola vez: las fichas caen en su lugar, se dibuja la jugada y al final se marca el espacio libre */
+  .js .tb .pz { opacity: 0; transform: translateY(-22px); }
+  .js .tb.on .pz { opacity: 1; transform: none; transition: opacity 240ms ease, transform 420ms cubic-bezier(.23,1,.32,1); transition-delay: calc(150ms + var(--i) * 55ms); }
+  .js .tb .mk { stroke-dashoffset: 1; }
+  .js .tb.on .mk { stroke-dashoffset: 0; transition: stroke-dashoffset 520ms cubic-bezier(.65,0,.35,1); transition-delay: calc(1050ms + var(--m) * 160ms); }
+  .js .tb .dest { opacity: 0; }
+  .js .tb.on .dest { opacity: 1; transition: opacity 260ms ease; transition-delay: calc(1450ms + var(--i) * 160ms); }
+  .js .tb .z.hueco { fill: rgba(255,74,28,0); stroke: rgba(244,239,230,.8); stroke-width: 1.3; }
+  .js .tb.on .z.hueco { fill: rgba(255,74,28,.18); stroke: var(--fn-naranja); stroke-width: 2.2; transition: fill 320ms cubic-bezier(.23,1,.32,1) 1900ms, stroke 320ms cubic-bezier(.23,1,.32,1) 1900ms; }
+  .js .tb.on.listo-tb .z.hueco { transition: fill var(--fn-dur-hover) ease, stroke var(--fn-dur-hover) ease; }
+  .js .tb.on .z.hueco.act { fill: rgba(255,74,28,.34); }
+  @media (prefers-reduced-motion: reduce) {
+    .js .tb .pz, .js .tb .dest { opacity: 1; transform: none; transition: none; }
+    .js .tb .mk { stroke-dashoffset: 0; transition: none; }
+    .js .tb .z.hueco { fill: rgba(255,74,28,.18); stroke: var(--fn-naranja); stroke-width: 2.2; transition: none; }
+  }
+  @media (max-width: 900px) {
+    .hero-in { grid-template-columns: 1fr; grid-template-areas: "txt" "fig" "nota"; gap: 44px; }
+    .tb-box { max-width: 600px; width: 100%; }
+  }
+  @media (max-width: 640px) { .cta .btn { width: 100%; justify-content: space-between; } .tb .zl { font-size: 15px; letter-spacing: 0; } }
+
+  /* la rueda olfativa: herramienta de la sesión 4 */
+  .herramienta { margin: 66px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; border: 1px solid var(--fn-piedra); padding: 33px; }
+  .herramienta h3 { margin: 0; }
+  .herramienta .h-txt > span.mono { display: block; margin-bottom: 11px; }
+  .herramienta .leyenda { margin-top: 22px; }
+  .herramienta .leyenda .m { background: var(--fn-pizarra); }
+  .herramienta .leyenda .c { border: 3px solid var(--fn-azul); }
+  .herramienta .lectura { margin-bottom: 11px; }
+  .rueda-box { max-width: 470px; width: 100%; justify-self: center; }
   .rueda { width: 100%; height: auto; display: block; overflow: visible; }
   .rueda .g { fill: var(--fn-crema-2); stroke: var(--fn-crema); stroke-width: 3; cursor: pointer; outline: none; transition: fill var(--fn-dur-hover) ease; }
   .rueda .g:focus-visible { stroke: var(--fn-pizarra); stroke-width: 3; }
   .rueda .g.on { fill: var(--fn-azul-claro); }
   .rueda .g.hueco { fill: var(--fn-naranja); }
-  .rueda .gl { font: 500 10px var(--fn-mono); letter-spacing: .06em; fill: var(--fn-piedra-osc); text-anchor: middle; dominant-baseline: middle; pointer-events: none; text-transform: uppercase; }
-  .rueda .gl.inv { fill: var(--fn-pizarra); }
+  /* a este tamaño solo se rotulan las subfamilias clave; el resto se lee al tocar */
+  .rueda .gl { display: none; pointer-events: none; text-anchor: middle; dominant-baseline: middle; }
+  .rueda .gl.key { display: inline; font: 700 19px var(--fn-font); fill: var(--fn-piedra-osc); }
+  .rueda .gl.key.inv { font-size: 16px; fill: var(--fn-pizarra); }
   .rueda .fa { fill: none; stroke: var(--fn-pizarra); stroke-width: 2; }
-  .rueda .fl { font: 500 11px var(--fn-mono); letter-spacing: .14em; fill: var(--fn-pizarra); text-anchor: middle; dominant-baseline: middle; }
+  .rueda .fl { font: 500 15px var(--fn-mono); letter-spacing: .14em; fill: var(--fn-pizarra); text-anchor: middle; dominant-baseline: middle; }
   .rueda .dot.m { fill: var(--fn-pizarra); }
   .rueda .dot.c { fill: var(--fn-crema); stroke: var(--fn-azul); stroke-width: 3; }
-  .rueda .centro-t { font: 900 22px var(--fn-font); letter-spacing: -0.02em; fill: var(--fn-pizarra); text-anchor: middle; }
-  .rueda .centro-s { font: 500 13px var(--fn-font); fill: var(--fn-piedra-osc); text-anchor: middle; }
-  .rueda .tag-hueco { font: 900 13px var(--fn-font); fill: var(--fn-pizarra); text-anchor: middle; }
-  .rueda-pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 11px 22px; margin-top: 22px; }
-  .leyenda { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--fn-piedra-osc); }
-  .leyenda span { display: inline-flex; align-items: center; gap: 8px; }
-  .leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
-  .leyenda .m { background: var(--fn-pizarra); }
-  .leyenda .c { border: 3px solid var(--fn-azul); }
-  .leyenda .h { border-radius: 0; background: var(--fn-naranja); }
-  .lectura { min-height: 66px; margin-top: 11px; padding: 11px 0 0; border-top: 1px solid var(--fn-filete); }
-  .lectura b { font-weight: 900; }
-  /* movimiento: los puntos llegan a su lugar una vez; el hueco se marca al final */
-  .js .rueda .dot { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; }
-  .js .rueda.on .dot { opacity: 1; transform: none; transition: opacity 360ms var(--fn-ease), transform var(--fn-dur-campo) var(--fn-ease); transition-delay: calc(200ms + var(--i) * 90ms); }
-  .js .rueda .g.hueco { fill: var(--fn-crema-2); }
-  .js .rueda.on .g.hueco { fill: var(--fn-naranja); transition: fill 240ms cubic-bezier(.23,1,.32,1) 900ms; }
-  .js .rueda .tag-hueco { opacity: 0; }
-  .js .rueda.on .tag-hueco { opacity: 1; transition: opacity 240ms ease 1020ms; }
-  @media (prefers-reduced-motion: reduce) {
-    .js .rueda .dot, .js .rueda .tag-hueco { opacity: 1; transform: none; transition: none; }
-    .js .rueda .g.hueco { fill: var(--fn-naranja); transition: none; }
-  }
-  @media (max-width: 900px) {
-    .hero-in { grid-template-columns: 1fr; gap: 44px; }
-    .rueda-box { max-width: 560px; margin-inline: auto; width: 100%; }
-  }
-  @media (max-width: 640px) { .cta .btn { width: 100%; justify-content: space-between; } .rueda .gl { display: none; } .rueda .gl.key { display: inline; font: 700 19px var(--fn-font); letter-spacing: 0; text-transform: none; } .rueda .gl.key.inv { font-size: 16px; } .rueda .fl { font-size: 15px; } }
+  .rueda .centro-s { font: 500 15px var(--fn-font); fill: var(--fn-piedra-osc); text-anchor: middle; }
+  @media (max-width: 900px) { .herramienta { grid-template-columns: 1fr; } .rueda-box { order: -1; } }
+  @media (max-width: 640px) { .herramienta { padding: 22px; margin-inline: 0; } }
 
   /* ---------- problema ---------- */
   .dolores { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; }
   .dolores li { padding: 22px 0; border-top: 1px solid var(--fn-filete); font-size: var(--fn-lead-size); line-height: 33px; }
   @media (max-width: 760px) { .dolores { grid-template-columns: 1fr; } .dolores li { font-size: 16px; line-height: 22px; } }
 
-  /* ---------- sesiones ---------- */
-  .sesiones { list-style: none; margin: 66px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--fn-pizarra); }
-  .sesiones li { padding: 22px 22px 0 0; position: relative; }
-  .sesiones li + li { padding-left: 22px; border-left: 1px solid var(--fn-filete); }
-  .sesiones .n { color: var(--fn-pizarra); }
-  .sesiones h3 { margin: 0 0 11px; }
-  .sesiones p { font-size: 15px; }
-  .sesiones .deja { display: block; margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--fn-filete); color: var(--fn-piedra-osc); }
+  /* ---------- sesiones, agrupadas en los tres momentos ---------- */
+  .momentos { margin-top: 66px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr); border-top: 2px solid var(--fn-pizarra); }
+  .momento { display: flex; flex-direction: column; padding: 22px 22px 0; border-left: 1px solid var(--fn-filete); }
+  .momento:first-child { padding-left: 0; border-left: 0; }
+  .momento:last-child { padding-right: 0; }
+  .m-h { padding-bottom: 22px; }
+  .m-h h3 { margin: 0; }
+  .m-h .mono { display: block; color: var(--fn-naranja-texto); }
+  .m-h .nw { white-space: nowrap; }
+  .m-h p { margin: 11px 0 0; font-size: 15px; color: var(--fn-piedra-osc); }
+  .ses { list-style: none; margin: auto 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 22px; border-top: 1px solid var(--fn-pizarra); flex: 1; }
+  .ses li { padding: 22px 0 0; display: flex; flex-direction: column; }
+  .ses li + li { padding-left: 22px; border-left: 1px solid var(--fn-filete); }
+  .ses h4 { margin: 0 0 11px; font-weight: 900; font-size: 18px; line-height: 22px; letter-spacing: -0.02em; }
+  .ses .n { color: var(--fn-naranja-texto); }
+  .ses p { font-size: 15px; }
+  .ses .deja { display: block; margin-top: auto; padding-block: 11px 0; border-top: 1px solid var(--fn-filete); color: var(--fn-piedra-osc); }
   .tarea { margin-top: 44px; padding: 22px; background: var(--fn-crema-2); max-width: none; }
   .tarea p { margin: 0; max-width: 80ch; }
-  @media (max-width: 900px) {
-    .sesiones { grid-template-columns: 1fr; border-top: 0; }
-    .sesiones li, .sesiones li + li { padding: 22px 0; border-left: 0; border-top: 1px solid var(--fn-filete); }
-    .sesiones li:first-child { border-top: 2px solid var(--fn-pizarra); }
+  .tarea p + p { margin-top: 11px; }
+  @media (max-width: 1000px) {
+    .momentos { grid-template-columns: 1fr; border-top: 0; }
+    .momento, .momento:first-child, .momento:last-child { padding: 22px 0 0; border-left: 0; border-top: 2px solid var(--fn-pizarra); }
+    .momento + .momento { margin-top: 33px; }
+    .ses { grid-auto-flow: row; }
+    .ses li, .ses li + li { padding: 22px 0; border-left: 0; }
+    .ses li + li { border-top: 1px solid var(--fn-filete); }
   }
 
   /* ---------- qué te llevas ---------- */
@@ -287,17 +345,160 @@
 
   <section class="hero" aria-labelledby="t-hero">
     <div class="wrap hero-in">
-      <div>
-        <h1 id="t-hero">Ayudamos a <span class="sel">tu equipo</span> a construir el plan de marca</h1>
-        <p class="lead"><b>Blueprint de marca cosmética</b> es un programa de cinco sesiones para marcas de perfumería: tu equipo decide dónde juega cada marca, por qué gana ahí y con qué iniciativas lo va a probar. <b>Con o sin estudios de mercado</b>, según las capacidades de cada marca: partimos de tus ventas, de lo que se ve en el mercado y de un método que viene del consumo masivo.</p>
+      <div class="h-txt">
+        <h1 id="t-hero">Tu perfume ya huele bien. Falta decidir <span class="sel">dónde gana</span>.</h1>
+        <p class="lead"><b>Blueprint de marca cosmética</b> es un programa de cinco sesiones de 2 horas, en tres meses, solo para perfumería: <mark class="eq">tu equipo</mark> dibuja el tablero de la categoría, ubica la huella de cada marca frente a la competencia y decide la jugada con la que gana.</p>
         <div class="cta">
           <a class="btn" href="https://wa.me/573117191394?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20del%20Blueprint%20de%20marca%20cosm%C3%A9tica." target="_blank" rel="noopener noreferrer">Hablemos de tu marca <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
           <a class="link2" href="#sesiones">Ver las 5 sesiones</a>
         </div>
       </div>
+      <p class="nota"><b>Sin depender de estudios costosos:</b> el tablero se arma con lo que tu equipo ya sabe y con conversaciones en tienda y con distribuidores. Si ya tienes un estudio, lo usamos.</p>
 
-      <figure class="rueda-box" style="margin:0">
-        <svg class="rueda" id="rueda" viewBox="-330 -330 660 660" role="group" aria-labelledby="rueda-t rueda-d">
+      <figure class="tb-box" style="margin:0">
+        <svg class="tb" id="tablero" viewBox="0 0 520 520" role="group" aria-labelledby="tb-t tb-d">
+<title id="tb-t">Tablero de la categoría de perfumería, ejemplo ilustrativo</title>
+<desc id="tb-d">Seis espacios de demanda en un tablero de ajedrez. Tus fichas, en naranja, juegan en Ocasión especial y en Regalo práctico, donde dos de ellas se pisan. La competencia, en blanco, está en Diario, Ocasión especial, Regalo práctico, Expresarme y Descubrir. La jugada lleva tus fichas a Regalo de lujo, el espacio donde nadie juega.</desc>
+<rect class="tb-fondo" width="520" height="520"/>
+<g transform="translate(20,20)">
+<g class="tb-ret" aria-hidden="true">
+<rect class="cs" x="0" y="60" width="60" height="60"/>
+<rect class="cs" x="0" y="180" width="60" height="60"/>
+<rect class="cs" x="0" y="300" width="60" height="60"/>
+<rect class="cs" x="0" y="420" width="60" height="60"/>
+<rect class="cs" x="60" y="0" width="60" height="60"/>
+<rect class="cs" x="60" y="120" width="60" height="60"/>
+<rect class="cs" x="60" y="240" width="60" height="60"/>
+<rect class="cs" x="60" y="360" width="60" height="60"/>
+<rect class="cs" x="120" y="60" width="60" height="60"/>
+<rect class="cs" x="120" y="180" width="60" height="60"/>
+<rect class="cs" x="120" y="300" width="60" height="60"/>
+<rect class="cs" x="120" y="420" width="60" height="60"/>
+<rect class="cs" x="180" y="0" width="60" height="60"/>
+<rect class="cs" x="180" y="120" width="60" height="60"/>
+<rect class="cs" x="180" y="240" width="60" height="60"/>
+<rect class="cs" x="180" y="360" width="60" height="60"/>
+<rect class="cs" x="240" y="60" width="60" height="60"/>
+<rect class="cs" x="240" y="180" width="60" height="60"/>
+<rect class="cs" x="240" y="300" width="60" height="60"/>
+<rect class="cs" x="240" y="420" width="60" height="60"/>
+<rect class="cs" x="300" y="0" width="60" height="60"/>
+<rect class="cs" x="300" y="120" width="60" height="60"/>
+<rect class="cs" x="300" y="240" width="60" height="60"/>
+<rect class="cs" x="300" y="360" width="60" height="60"/>
+<rect class="cs" x="360" y="60" width="60" height="60"/>
+<rect class="cs" x="360" y="180" width="60" height="60"/>
+<rect class="cs" x="360" y="300" width="60" height="60"/>
+<rect class="cs" x="360" y="420" width="60" height="60"/>
+<rect class="cs" x="420" y="0" width="60" height="60"/>
+<rect class="cs" x="420" y="120" width="60" height="60"/>
+<rect class="cs" x="420" y="240" width="60" height="60"/>
+<rect class="cs" x="420" y="360" width="60" height="60"/>
+<path class="ln" d="M0 0V480M0 0H480"/>
+<path class="ln" d="M60 0V480M0 60H480"/>
+<path class="ln" d="M120 0V480M0 120H480"/>
+<path class="ln" d="M180 0V480M0 180H480"/>
+<path class="ln" d="M240 0V480M0 240H480"/>
+<path class="ln" d="M300 0V480M0 300H480"/>
+<path class="ln" d="M360 0V480M0 360H480"/>
+<path class="ln" d="M420 0V480M0 420H480"/>
+<path class="ln" d="M480 0V480M0 480H480"/>
+<rect class="borde" width="480" height="480"/></g>
+<rect class="z" x="4" y="4" width="232" height="172" tabindex="0" role="button" aria-label="Diario · para mí" data-n="Diario · para mí" data-t="El perfume de todos los días, elegido por gusto propio. Pesan el precio, la duración y que no canse." data-j="Aquí juegan 3 fichas de la competencia y ninguna tuya."/>
+<rect class="z" x="244" y="4" width="232" height="172" tabindex="0" role="button" aria-label="Ocasión especial" data-n="Ocasión especial" data-t="Para una noche, un evento o una fecha que importa. Se busca presencia y que se note." data-j="Aquí juegan 2 fichas tuyas y 1 de la competencia."/>
+<rect class="z" x="4" y="184" width="172" height="172" tabindex="0" role="button" aria-label="Regalo práctico" data-n="Regalo práctico" data-t="Un detalle que cumple sin arriesgar: precio claro, presentación lista y fácil de acertar." data-j="Aquí juegan 2 fichas tuyas y 1 de la competencia: tus marcas se pisan."/>
+<rect class="z hueco" x="184" y="184" width="292" height="112" tabindex="0" role="button" aria-label="Regalo de lujo" data-n="Regalo de lujo" data-t="Un regalo que tiene que impresionar: el frasco, la historia y la marca pesan tanto como el aroma." data-j="En este ejemplo nadie juega aquí: es la jugada."/>
+<rect class="z" x="184" y="304" width="292" height="172" tabindex="0" role="button" aria-label="Expresarme" data-n="Expresarme" data-t="El perfume como firma personal: dice quién soy y me distingue de los demás." data-j="Aquí juegan 2 fichas de la competencia y ninguna tuya."/>
+<rect class="z" x="4" y="364" width="172" height="112" tabindex="0" role="button" aria-label="Descubrir" data-n="Descubrir" data-t="Probar algo nuevo: formatos pequeños, sets y ediciones que invitan a explorar." data-j="Aquí juega 1 ficha de la competencia y ninguna tuya."/>
+<text class="zl" x="12" y="24" aria-hidden="true">DIARIO · PARA MÍ</text>
+<text class="zl" x="252" y="24" aria-hidden="true">OCASIÓN ESPECIAL</text>
+<text class="zl" x="12" y="204" aria-hidden="true">REGALO PRÁCTICO</text>
+<text class="zl" x="192" y="204" aria-hidden="true">REGALO DE LUJO</text>
+<text class="zl" x="192" y="324" aria-hidden="true">EXPRESARME</text>
+<text class="zl" x="12" y="467" aria-hidden="true">DESCUBRIR</text>
+<g aria-hidden="true">
+<g class="pz pc" style="--i:0"><g transform="translate(270,92) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="-11" r="7.5"/><path d="M-7 -3 L7 -3 L11 12 L-11 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pc" style="--i:1"><g transform="translate(90,92) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><path d="M-10 12 C-12 0 -10 -8 0 -9 C10 -8 12 0 10 12 Z"/><path d="M-1.8 -24 H1.8 V-19.5 H6 V-16 H1.8 V-10 H-1.8 V-16 H-6 V-19.5 H-1.8 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pc" style="--i:2"><g transform="translate(150,92) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="-21" r="3.2"/><path d="M-9 12 C-10 2 -7 -7 0 -17 C7 -7 10 2 9 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pc" style="--i:3"><g transform="translate(150,272) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="-11" r="7.5"/><path d="M-7 -3 L7 -3 L11 12 L-11 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pc" style="--i:4"><g transform="translate(330,392) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><path d="M-10 12 L-7 0 L-13 -4 L-11 -9 L-3 -15 L-2 -21 L2 -16 C9 -14 13 -6 11 3 L10 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pc" style="--i:5"><g transform="translate(390,392) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><path d="M-10 12 L-14 -13 L-6 -4 L0 -18 L6 -4 L14 -13 L10 12 Z"/><circle cx="-14" cy="-15" r="2.6"/><circle cx="0" cy="-20" r="2.6"/><circle cx="14" cy="-15" r="2.6"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pc" style="--i:6"><g transform="translate(150,452) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><path d="M-12 -18 H-7 V-13 H-2.5 V-18 H2.5 V-13 H7 V-18 H12 V-7 H8 V12 H-8 V-7 H-12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pc" style="--i:7"><g transform="translate(210,92) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="-11" r="7.5"/><path d="M-7 -3 L7 -3 L11 12 L-11 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pm" style="--i:8"><g transform="translate(330,92) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><path d="M-10 12 L-14 -13 L-6 -4 L0 -18 L6 -4 L14 -13 L10 12 Z"/><circle cx="-14" cy="-15" r="2.6"/><circle cx="0" cy="-20" r="2.6"/><circle cx="14" cy="-15" r="2.6"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pm" style="--i:9"><g transform="translate(390,92) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><path d="M-10 12 L-7 0 L-13 -4 L-11 -9 L-3 -15 L-2 -21 L2 -16 C9 -14 13 -6 11 3 L10 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pm" style="--i:10"><g transform="translate(90,272) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><path d="M-12 -18 H-7 V-13 H-2.5 V-18 H2.5 V-13 H7 V-18 H12 V-7 H8 V12 H-8 V-7 H-12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<g class="pz pm" style="--i:11"><g transform="translate(150,332) scale(1.304)" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="-11" r="7.5"/><path d="M-7 -3 L7 -3 L11 12 L-11 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<defs><marker id="tb-ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="punta"/></marker>
+<mask id="tb-m0" maskUnits="userSpaceOnUse" x="-20" y="-20" width="520" height="520"><path class="mk" style="--m:0" d="M330 112 L330 254" pathLength="1" stroke-dasharray="1 1" fill="none" stroke="#fff" stroke-width="26"/></mask><mask id="tb-m1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="520" height="520"><path class="mk" style="--m:1" d="M415 90 L450 90 L450 194" pathLength="1" stroke-dasharray="1 1" fill="none" stroke="#fff" stroke-width="26"/></mask><mask id="tb-m2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="520" height="520"><path class="mk" style="--m:2" d="M90 290 L90 374" pathLength="1" stroke-dasharray="1 1" fill="none" stroke="#fff" stroke-width="26"/></mask></defs>
+<path class="jg jg1" mask="url(#tb-m0)" d="M330 112 L330 240" marker-end="url(#tb-ar)"/>
+<g class="dest" style="--i:0"><g transform="translate(330,272) scale(1.304)" stroke-width="2.4" stroke-linejoin="round"><path d="M-10 12 L-14 -13 L-6 -4 L0 -18 L6 -4 L14 -13 L10 12 Z"/><circle cx="-14" cy="-15" r="2.6"/><circle cx="0" cy="-20" r="2.6"/><circle cx="14" cy="-15" r="2.6"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<path class="jg" mask="url(#tb-m1)" d="M415 90 L450 90 L450 180" marker-end="url(#tb-ar)"/>
+<g class="dest" style="--i:1"><g transform="translate(450,212) scale(1.304)" stroke-width="2.4" stroke-linejoin="round"><path d="M-10 12 L-7 0 L-13 -4 L-11 -9 L-3 -15 L-2 -21 L2 -16 C9 -14 13 -6 11 3 L10 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+<path class="jg" mask="url(#tb-m2)" d="M90 290 L90 360" marker-end="url(#tb-ar)"/>
+<g class="dest" style="--i:2"><g transform="translate(90,392) scale(1.304)" stroke-width="2.4" stroke-linejoin="round"><path d="M-12 -18 H-7 V-13 H-2.5 V-18 H2.5 V-13 H7 V-18 H12 V-7 H8 V12 H-8 V-7 H-12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></g>
+</g></g></svg>
+        <figcaption>
+          <div class="tb-pie">
+            <div class="leyenda mono"><span><svg viewBox="-15 -26 30 46" aria-hidden="true" focusable="false"><g class="pm-l"><circle cx="0" cy="-11" r="7.5"/><path d="M-7 -3 L7 -3 L11 12 L-11 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></svg>Tus fichas</span><span><svg viewBox="-15 -26 30 46" aria-hidden="true" focusable="false"><g class="pc-l"><circle cx="0" cy="-11" r="7.5"/><path d="M-7 -3 L7 -3 L11 12 L-11 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></svg>Competencia</span><span><i class="h"></i>Donde nadie juega</span></div>
+            <span class="mono dim">Ejemplo ilustrativo</span>
+          </div>
+          <p class="lectura" id="tb-lectura" aria-live="polite"><b>Regalo de lujo</b> · Un regalo que tiene que impresionar: el frasco, la historia y la marca pesan tanto como el aroma. En este ejemplo nadie juega aquí: es la jugada. <span class="dim">Toca otro espacio para ver qué lo define.</span></p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-dolor">
+    <div class="wrap">
+      <h2 id="t-dolor" class="reveal">Decidir sin criterio <span class="or">sale caro</span> cuando cada lanzamiento es una apuesta</h2>
+      <ul class="dolores">
+        <li class="reveal"><b>Marcas propias que se pisan.</b> Dos marcas de la casa dejan la misma huella y se quitan ventas.</li>
+        <li class="reveal"><b>Lanzamientos que no se sostienen.</b> Se lanza porque la propuesta olfativa gustó, no porque hubiera un espacio libre.</li>
+        <li class="reveal"><b>Precio por costo, no por valor.</b> Se fija con costo más margen, no con lo que percibe el cliente.</li>
+        <li class="reveal"><b>El plan vive en la cabeza del fundador.</b> No está escrito: cada decisión vuelve a pasar por una persona.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sesiones" aria-labelledby="t-ses">
+    <div class="wrap">
+      <h2 id="t-ses" class="reveal">Cinco sesiones para <span class="or">armar la partida</span></h2>
+      <p class="lead dim reveal">Dos horas cada una, en tres meses. Cada sesión deja una parte del plan: primero el concepto, y enseguida lo aplicamos a tus marcas frente a tu equipo.</p>
+      <div class="momentos">
+        <article class="momento m2 reveal" aria-labelledby="t-m1">
+          <header class="m-h"><h3 id="t-m1">Espacios de demanda</h3><span class="mono">El tablero · sesiones 1 y 2</span><p>Los espacios de la categoría según cómo compra la gente, y dónde están hoy tus fichas.</p></header>
+          <ol class="ses" start="1">
+            <li><h4><span class="n">1</span> Mapa de la demanda</h4><p>Tu equipo ordena la categoría en 6 a 8 espacios según cómo compra la gente: ocasión, para quién, motivación y precio.</p><span class="deja mono">Deja: el mapa de espacios</span></li>
+            <li><h4><span class="n">2</span> Quién compra</h4><p>Cada espacio queda con un perfil: qué lo mueve, qué lo frena y qué comparte con los demás.</p><span class="deja mono">Deja: un perfil por espacio</span></li>
+          </ol>
+        </article>
+        <article class="momento m2 reveal" aria-labelledby="t-m2">
+          <header class="m-h"><h3 id="t-m2">Dónde jugar</h3><span class="mono">Las fichas · sesiones 3 y 4</span><p>Contra quién juega cada ficha de tus marcas y dónde conviene jugar.</p></header>
+          <ol class="ses" start="3">
+            <li><h4><span class="n">3</span> Portafolio</h4><p>Qué referencias hacen el volumen y cuáles el valor, en qué espacio vende cada una y dónde se pisan tus marcas.</p><span class="deja mono">Deja: la ficha por perfume</span></li>
+            <li><h4><span class="n">4</span> Competencia y precio</h4><p>Cada marca frente a su competidor de referencia: la rueda olfativa, el valor percibido y el precio cada 100 ml.</p><span class="deja mono">Deja: 2 o 3 opciones de dónde jugar</span></li>
+          </ol>
+        </article>
+        <article class="momento m1 reveal" aria-labelledby="t-m3">
+          <header class="m-h"><h3 id="t-m3">Cómo ganar</h3><span class="mono"><span class="nw">Las jugadas ·</span> <span class="nw">sesión 5</span></span><p>A veces la mejor jugada es el espacio donde no juega nadie.</p></header>
+          <ol class="ses" start="5">
+            <li><h4><span class="n">5</span> Cómo ganar</h4><p>Cada marca sale con su espacio objetivo, su historia y sus iniciativas de producto, precio y comunicación, con dueño, fecha y meta.</p><span class="deja mono">Deja: el resumen y las iniciativas</span></li>
+          </ol>
+        </article>
+      </div>
+
+      <figure class="herramienta reveal" aria-labelledby="t-rueda">
+        <div class="h-txt">
+          <h3 id="t-rueda">La rueda olfativa, en la sesión 4</h3>
+          <span class="mono dim">Competencia y precio · la herramienta</span>
+          <p>Con la rueda se ve en qué subfamilia juega cada perfume, dónde está su competidor de referencia y qué subfamilia queda libre. Tu perfumista, o la de tu casa de fragancias, valida la ubicación.</p>
+          <div class="leyenda mono"><span><i class="m"></i>Tus marcas</span><span><i class="c"></i>Competencia</span><span><i class="h"></i>Hueco</span></div>
+          <p class="lectura" id="lectura" aria-live="polite"><b>Floral ámbar</b> · azahar, especias dulces. Ninguna de las marcas de este ejemplo juega aquí. Toca otra subfamilia para ver qué la define.</p>
+          <span class="mono dim">Ejemplo ilustrativo · Clasificación basada en Michael Edwards</span>
+        </div>
+        <div class="rueda-box">
+          <svg class="rueda" id="rueda" viewBox="-330 -330 660 660" role="group" aria-labelledby="rueda-t rueda-d">
           <title id="rueda-t">Rueda olfativa de 14 subfamilias, ejemplo ilustrativo</title>
           <desc id="rueda-d">Dos marcas propias y tres competidores ubicados en la rueda. La subfamilia Floral ámbar está libre: es un hueco.</desc>
           <path class="g" d="M0.0 -120.0L0.0 -250.0A250 250 0 0 1 108.5 -225.2L52.1 -108.1A120 120 0 0 0 0.0 -120.0Z" tabindex="0" role="button" aria-label="Floral: Flores recién cortadas" data-n="Floral" data-f="Floral" data-t="Flores recién cortadas"/>
@@ -353,41 +554,13 @@
           </g>
           <text class="centro-s" y="76">Dónde juegas</text>
         </svg>
-        <figcaption>
-          <div class="rueda-pie">
-            <div class="leyenda mono"><span><i class="m"></i>Tus marcas</span><span><i class="c"></i>Competencia</span><span><i class="h"></i>Hueco</span></div>
-            <span class="mono dim">Ejemplo ilustrativo · Clasificación basada en Michael Edwards</span>
-          </div>
-          <p class="lectura" id="lectura" aria-live="polite"><b>Floral ámbar</b> · azahar, especias dulces. Ninguna de las marcas de este ejemplo juega aquí. Toca otra subfamilia para ver qué la define.</p>
-        </figcaption>
+        </div>
       </figure>
-    </div>
-  </section>
 
-  <section aria-labelledby="t-dolor">
-    <div class="wrap">
-      <h2 id="t-dolor" class="reveal">Decidir sin criterio <span class="or">sale caro</span> cuando cada lanzamiento es una apuesta</h2>
-      <ul class="dolores">
-        <li class="reveal"><b>Lanzas, cambias precios y entras a canales</b> con intuición y con lo que hace la competencia.</li>
-        <li class="reveal"><b>Tus marcas se parecen entre sí</b> y nadie puede decir, con el mismo criterio, para quién es cada una.</li>
-        <li class="reveal">No siempre hay presupuesto para un estudio de mercado, y <b>probar con producto ya es una inversión</b>: el proveedor pide un lote mínimo.</li>
-        <li class="reveal"><b>Un plan hecho por fuera termina en un cajón:</b> tu equipo no lo construyó y no lo defiende.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="sesiones" aria-labelledby="t-ses">
-    <div class="wrap">
-      <h2 id="t-ses" class="reveal">Cinco sesiones, y cada una deja <span class="or">una parte del plan</span></h2>
-      <p class="lead dim reveal">Dos horas cada una: primero el concepto, y enseguida lo aplicamos a tus marcas frente a tu equipo.</p>
-      <ol class="sesiones">
-        <li class="reveal"><h3><span class="n">1</span> El mapa de la categoría</h3><p>Tu equipo ordena la categoría según cómo compra la gente: para mí o para regalar, uso diario u ocasión especial.</p><span class="deja mono">Contexto · deja: el mapa de espacios</span></li>
-        <li class="reveal"><h3><span class="n">2</span> Quién compra en cada espacio</h3><p>Cada espacio queda con un perfil: qué lo mueve, qué lo frena y qué comparte con los demás.</p><span class="deja mono">Audiencia · deja: un perfil por espacio</span></li>
-        <li class="reveal"><h3><span class="n">3</span> Cada perfume en su lugar</h3><p>Qué referencias hacen el volumen y cuáles el valor, en qué espacio vende cada una y dónde se pisan tus marcas.</p><span class="deja mono">Portafolio · deja: la ficha por perfume</span></li>
-        <li class="reveal"><h3><span class="n">4</span> Las opciones de cada marca</h3><p>La rueda olfativa, la competencia y el precio a la vista. Los huecos del mapa son oportunidades.</p><span class="deja mono">Dónde jugar · deja: 2 o 3 opciones de dónde jugar</span></li>
-        <li class="reveal"><h3><span class="n">5</span> Historia, iniciativas e indicador</h3><p>Cada marca sale con por qué gana en su espacio y sus iniciativas, cada una con dueño, fecha y meta.</p><span class="deja mono">Cómo ganar · deja: el resumen y las iniciativas</span></li>
-      </ol>
-      <div class="tarea reveal"><p><b>Entre sesiones hay tarea, y es corta:</b> usa lo que ya tienes. Tus ventas por referencia, lo que tu equipo escucha en tienda y los perfumes de tu competencia.</p></div>
+      <div class="tarea reveal">
+        <p><b>Entre sesiones, tu equipo trae datos propios:</b> de 5 a 10 conversaciones informales con clientes en tienda y con distribuidores clave, la venta por referencia con descuentos y los frascos de la competencia.</p>
+        <p><b>Sin depender de estudios costosos:</b> el tablero se arma con lo que tu equipo ya sabe y con conversaciones en tienda y con distribuidores. Si ya tienes un estudio, lo usamos.</p>
+      </div>
     </div>
   </section>
 
@@ -412,7 +585,7 @@
           <p class="lead reveal" style="margin-top:0">Además del resumen y las iniciativas de cada marca, te quedas con:</p>
           <ul class="piezas">
             <li class="reveal">El mapa de dónde juega y cómo gana cada marca.</li>
-            <li class="reveal">Los mapas de la categoría: espacios, rueda olfativa y precio frente a valor percibido.</li>
+            <li class="reveal">El tablero de la categoría, la rueda olfativa y el precio frente al valor percibido.</li>
             <li class="reveal">Una ficha por perfume, con su lugar en la rueda y su rol de precio.</li>
             <li class="reveal">Dos rutinas para generar datos propios: precios de la competencia y clasificación de clientes.</li>
             <li class="reveal">Las plantillas, para repetirlo sin nosotros.</li>
@@ -457,7 +630,7 @@
             <h3>Daniel Restrepo</h3>
             <span class="role">Madurez digital / Analítica / Automatización con IA</span>
           </div>
-          <p class="bio">Fue gerente general de una compañía de fragancias, a cargo de la caja, el inventario y el equipo. Antes, marketing regional para media Latinoamérica en una multinacional de belleza.</p>
+          <p class="bio">Experiencia en gerencia general de empresas de cosmética. Antes, más de 15 años en mercadeo regional de Latinoamérica en multinacionales.</p>
         </article>
         <article class="member reveal">
           <img src="../assets/p-mathias.jpg" alt="Mathias Rommel" width="132" height="132">
@@ -475,7 +648,7 @@
     <div class="wrap">
       <h2 id="t-faq" class="reveal">Lo que suelen preguntarnos</h2>
       <div class="faq">
-        <details><summary>¿Necesito un estudio de mercado para empezar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>No. Si tu marca ya tiene estudios, paneles o datos de terceros, los usamos. Si no, tratamos cada decisión como una hipótesis y la ponemos a prueba con tus ventas, los precios y las reseñas que están a la vista y el criterio de tu equipo. Lo que no se puede saber así te lo decimos, y si después quieres una encuesta o un panel, se suma como módulo aparte.</p></details>
+        <details><summary>¿Necesito un estudio de mercado para empezar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>No. Sin depender de estudios costosos: el tablero se arma con lo que tu equipo ya sabe y con conversaciones en tienda y con distribuidores. Si ya tienes un estudio, lo usamos. Lo que no se puede saber así te lo decimos, y si después quieres una encuesta o un panel, se suma como módulo aparte.</p></details>
         <details><summary>¿Quién de mi equipo debe participar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Quienes toman y ejecutan las decisiones de marca: gerencia, mercadeo y comercial. Recomendamos que la persona de mercadeo esté en las 5 sesiones. Tu perfumista, o la de tu casa de fragancias, valida la ubicación en la rueda olfativa.</p></details>
         <details><summary>¿Qué información tengo que entregar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>El listado de tus perfumes con precio y canal, y tu venta mensual por referencia con los descuentos. No pedimos costos ni márgenes en el programa base. Tu información es confidencial y no sale del proyecto.</p></details>
         <details><summary>¿Sirve si mi marca no es de perfumería? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>No. El programa es para perfumería y solo para perfumería: preferimos ser expertos en una categoría que saber un poco de todas. Es donde tenemos trayectoria y donde la compra se decide más por lo que el perfume dice de quien lo usa que por su ficha técnica.</p></details>
@@ -506,25 +679,34 @@
 
 <script>
 (function () {
-  var rueda = document.getElementById('rueda');
-  var lectura = document.getElementById('lectura');
-  var gajos = rueda.querySelectorAll('.g');
-  var activo = null;
-  function leer(g) {
-    if (activo) activo.classList.remove('on');
-    activo = g.classList.contains('hueco') ? null : g;
-    if (activo) activo.classList.add('on');
-    var hueco = g.classList.contains('hueco');
-    lectura.innerHTML = '<b>' + g.dataset.n + '</b> · ' + g.dataset.t.toLowerCase() + '. ' +
-      (hueco ? 'Ninguna de las marcas de este ejemplo juega aquí.' : 'Familia ' + g.dataset.f.toLowerCase() + '.');
+  function lector(svg, sel, salida, texto, claseOn) {
+    var piezas = svg.querySelectorAll(sel), activo = null;
+    function leer(el) {
+      if (activo) activo.classList.remove(claseOn);
+      activo = el; el.classList.add(claseOn);
+      salida.innerHTML = texto(el);
+    }
+    piezas.forEach(function (el) {
+      el.addEventListener('pointerenter', function () { leer(el); });
+      el.addEventListener('focus', function () { leer(el); });
+      el.addEventListener('click', function () { leer(el); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); leer(el); } });
+    });
   }
-  gajos.forEach(function (g) {
-    g.addEventListener('pointerenter', function () { leer(g); });
-    g.addEventListener('focus', function () { leer(g); });
-    g.addEventListener('click', function () { leer(g); });
-    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); leer(g); } });
-  });
-  requestAnimationFrame(function () { requestAnimationFrame(function () { rueda.classList.add('on'); document.documentElement.classList.add('listo'); }); });
+  var tb = document.getElementById('tablero');
+  lector(tb, '.z', document.getElementById('tb-lectura'), function (z) {
+    return '<b>' + z.dataset.n + '</b> · ' + z.dataset.t + ' ' + z.dataset.j;
+  }, 'act');
+  var rueda = document.getElementById('rueda');
+  lector(rueda, '.g', document.getElementById('lectura'), function (g) {
+    var hueco = g.classList.contains('hueco');
+    return '<b>' + g.dataset.n + '</b> · ' + g.dataset.t.toLowerCase() + '. ' +
+      (hueco ? 'Ninguna de las marcas de este ejemplo juega aquí.' : 'Familia ' + g.dataset.f.toLowerCase() + '.');
+  }, 'on');
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    tb.classList.add('on'); document.documentElement.classList.add('listo');
+    setTimeout(function () { tb.classList.add('listo-tb'); }, 2300);
+  }); });
 
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
