@@ -247,14 +247,26 @@
   .piezas li::before { content: ""; position: absolute; left: 0; top: 21px; width: 11px; height: 11px; border: 2px solid var(--fn-pizarra); }
   @media (max-width: 900px) { .llevas { grid-template-columns: 1fr; gap: 44px; } }
 
-  /* ---------- por qué así / para quién no ---------- */
+  /* ---------- por qué así / para quién es ---------- */
   .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 66px; margin-top: 44px; }
   .lista { list-style: none; margin: 22px 0 0; padding: 0; }
   .lista li { padding: 11px 0; border-top: 1px solid var(--fn-filete); }
-  .lista.no li { color: var(--fn-piedra-osc); }
-  .lista.no li { display: flex; gap: 11px; align-items: baseline; }
-  .lista.no svg { width: 11px; height: 11px; flex: none; stroke: var(--fn-pizarra); stroke-width: 2.4; stroke-linecap: square; position: relative; top: 1px; }
+  .lista.si li { display: flex; gap: 11px; align-items: baseline; }
+  .lista b { font-weight: 900; }
+  .lista.si svg { fill: none; width: 14px; height: 11px; flex: none; stroke: var(--fn-pizarra); stroke-width: 2.4; stroke-linecap: square; position: relative; top: 1px; }
   @media (max-width: 760px) { .dos { grid-template-columns: 1fr; gap: 44px; } }
+
+  /* ---------- la partida completa: portafolio, Blueprint, efemérides ---------- */
+  .pasos { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 33px; }
+  .paso-i { display: block; width: 100%; height: auto; }
+  .paso-h { margin-top: 22px; }
+  .paso-h h3 { margin: 0; }
+  .paso .est { display: block; color: var(--fn-azul); }
+  .paso.hoy .est { color: var(--fn-naranja-texto); }
+  .paso p { margin: 11px 0 0; }
+  .paso .paso-f { font-weight: 900; }
+  .paso .paso-f + p { margin-top: 0; }
+  @media (max-width: 900px) { .pasos { grid-template-columns: 1fr; gap: 44px; max-width: 520px; } }
 
   /* ---------- preguntas ---------- */
   .faq { margin-top: 44px; max-width: 770px; }
@@ -353,7 +365,7 @@
           <a class="link2" href="#sesiones">Ver las 5 sesiones</a>
         </div>
       </div>
-      <p class="nota"><b>Sin depender de estudios costosos:</b> el tablero se arma con lo que tu equipo ya sabe y con conversaciones en tienda y con distribuidores. Si ya tienes un estudio, lo usamos.</p>
+      <p class="nota"><b>Con lo que ya tienes:</b> el tablero se arma con lo que tu equipo sabe y con conversaciones en tienda y con distribuidores. Si ya tienes un estudio, lo usamos.</p>
 
       <figure class="tb-box" style="margin:0">
         <svg class="tb" id="tablero" viewBox="0 0 520 520" role="group" aria-labelledby="tb-t tb-d">
@@ -454,9 +466,9 @@
       <h2 id="t-dolor" class="reveal">Decidir sin criterio <span class="or">sale caro</span> cuando cada lanzamiento es una apuesta</h2>
       <ul class="dolores">
         <li class="reveal"><b>Marcas propias que se pisan.</b> Dos marcas de la casa dejan la misma huella y se quitan ventas.</li>
-        <li class="reveal"><b>Lanzamientos que no se sostienen.</b> Se lanza porque la propuesta olfativa gustó, no porque hubiera un espacio libre.</li>
-        <li class="reveal"><b>Precio por costo, no por valor.</b> Se fija con costo más margen, no con lo que percibe el cliente.</li>
-        <li class="reveal"><b>El plan vive en la cabeza del fundador.</b> No está escrito: cada decisión vuelve a pasar por una persona.</li>
+        <li class="reveal"><b>Lanzamientos por gusto.</b> Se lanza porque gustó la propuesta olfativa, antes de mirar si hay un espacio libre.</li>
+        <li class="reveal"><b>Precio desde el costo.</b> Se fija con costo más margen; lo que percibe el cliente queda por fuera.</li>
+        <li class="reveal"><b>El plan vive en la cabeza del fundador.</b> Cada decisión vuelve a pasar por una sola persona.</li>
       </ul>
     </div>
   </section>
@@ -559,7 +571,7 @@
 
       <div class="tarea reveal">
         <p><b>Entre sesiones, tu equipo trae datos propios:</b> de 5 a 10 conversaciones informales con clientes en tienda y con distribuidores clave, la venta por referencia con descuentos y los frascos de la competencia.</p>
-        <p><b>Sin depender de estudios costosos:</b> el tablero se arma con lo que tu equipo ya sabe y con conversaciones en tienda y con distribuidores. Si ya tienes un estudio, lo usamos.</p>
+        <p><b>Con lo que ya tienes:</b> el tablero se arma con lo que tu equipo sabe y con conversaciones en tienda y con distribuidores. Si ya tienes un estudio, lo usamos.</p>
       </div>
     </div>
   </section>
@@ -588,7 +600,7 @@
             <li class="reveal">El tablero de la categoría, la rueda olfativa y el precio frente al valor percibido.</li>
             <li class="reveal">Una ficha por perfume, con su lugar en la rueda y su rol de precio.</li>
             <li class="reveal">Dos rutinas para generar datos propios: precios de la competencia y clasificación de clientes.</li>
-            <li class="reveal">Las plantillas, para repetirlo sin nosotros.</li>
+            <li class="reveal">Las plantillas, para que tu equipo lo repita por su cuenta.</li>
           </ul>
         </div>
       </div>
@@ -602,21 +614,48 @@
         <div>
           <ul class="lista">
             <li class="reveal">El plan lo arma quien lo va a ejecutar. Por eso lo entiende y lo ajusta cuando cambia el mercado.</li>
-            <li class="reveal">Cada sesión deja una herramienta llena. No es un curso.</li>
-            <li class="reveal">Decimos qué es dato y qué es supuesto. Nada se presenta como medido si no lo está.</li>
+            <li class="reveal">Cada sesión deja una herramienta llena y lista para usar.</li>
+            <li class="reveal"><b>No entregamos el diagnóstico y ya.</b> Salimos con un plan que tu equipo arma y sabe ejecutar.</li>
+            <li class="reveal"><b>No nos gustan las cajas negras.</b> Cada cifra dice si es dato o supuesto.</li>
           </ul>
         </div>
         <div>
-          <h3 class="reveal">No es para ti si buscas que alguien lo haga por ti</h3>
-          <ul class="lista no">
-            <li class="reveal"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M1 1L10 10M10 1L1 10"/></svg><span>Quieres recibir un plan terminado sin sentar a tu equipo.</span></li>
-            <li class="reveal"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M1 1L10 10M10 1L1 10"/></svg><span>Lo que buscas es que hagamos un estudio de consumidores: eso es otro trabajo, que se cotiza aparte.</span></li>
-            <li class="reveal"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M1 1L10 10M10 1L1 10"/></svg><span>Tu equipo no puede dedicar las 5 sesiones y la tarea entre una y otra.</span></li>
-            <li class="reveal"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M1 1L10 10M10 1L1 10"/></svg><span>Todavía no tienes ventas propias: el método parte de tus datos.</span></li>
-            <li class="reveal"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M1 1L10 10M10 1L1 10"/></svg><span>Buscas una campaña, un empaque nuevo o una fórmula.</span></li>
+          <h3 class="reveal">Es para ti si…</h3>
+          <ul class="lista si">
+            <li class="reveal"><svg viewBox="0 0 14 11" aria-hidden="true" focusable="false"><path d="M1 5.5L5 9.5L13 1.5"/></svg><span>Quieres que tu equipo arme el plan y se quede con el criterio.</span></li>
+            <li class="reveal"><svg viewBox="0 0 14 11" aria-hidden="true" focusable="false"><path d="M1 5.5L5 9.5L13 1.5"/></svg><span>Tu equipo puede dedicar las 5 sesiones y la tarea entre una y otra.</span></li>
+            <li class="reveal"><svg viewBox="0 0 14 11" aria-hidden="true" focusable="false"><path d="M1 5.5L5 9.5L13 1.5"/></svg><span>Ya tienes ventas propias: el método parte de tus datos.</span></li>
+            <li class="reveal"><svg viewBox="0 0 14 11" aria-hidden="true" focusable="false"><path d="M1 5.5L5 9.5L13 1.5"/></svg><span>Buscas decidir portafolio y precio. Los estudios de consumidores, las campañas, los empaques y las fórmulas son trabajos aparte.</span></li>
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="proximamente" aria-labelledby="t-viene">
+    <div class="wrap">
+      <h2 id="t-viene" class="reveal">Crea la ficha, estudia la partida y <span class="or">haz la jugada</span></h2>
+      <p class="lead dim reveal">El Blueprint es el centro. Próximamente suma dos módulos: uno para crear los productos y otro para moverlos en el año.</p>
+      <ol class="pasos">
+        <li class="paso reveal">
+          <svg class="paso-i" viewBox="0 0 360 270" role="img" aria-labelledby="i-lab"><title id="i-lab">Una persona de laboratorio da forma a una reina, la ficha nueva</title><rect width="360" height="270" fill="#2E4FA6"/><g stroke="#F4EFE6" stroke-opacity=".12"><path d="M30 0V270"/><path d="M60 0V270"/><path d="M90 0V270"/><path d="M120 0V270"/><path d="M150 0V270"/><path d="M180 0V270"/><path d="M210 0V270"/><path d="M240 0V270"/><path d="M270 0V270"/><path d="M300 0V270"/><path d="M330 0V270"/><path d="M0 30H360"/><path d="M0 60H360"/><path d="M0 90H360"/><path d="M0 120H360"/><path d="M0 150H360"/><path d="M0 180H360"/><path d="M0 210H360"/><path d="M0 240H360"/></g><path d="M24 228H336" fill="none" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 228V160C50 138 64 128 88 128C112 128 124 138 126 160V228Z" fill="#F4EFE6" stroke="#1B2F66" stroke-width="2"/><path d="M88 130V228M78 128L88 146L98 128" fill="none" stroke="#1B2F66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><rect x="97" y="172" width="18" height="16" fill="none" stroke="#1B2F66" stroke-width="2"/><path d="M102 172V164" fill="none" stroke="#FF4A1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="88" cy="94" r="25" fill="#F4EFE6" stroke="#1B2F66" stroke-width="2"/><path d="M62 92C58 62 84 56 100 62C112 66 116 78 113 90C104 84 100 78 98 74C88 82 74 84 62 92Z" fill="#1B2F66"/><rect x="84" y="89" width="30" height="14" rx="5" fill="#2E4FA6" stroke="#1B2F66" stroke-width="2"/><path d="M63 95H84" fill="none" stroke="#1B2F66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M96 112Q101 114 105 111" fill="none" stroke="#1B2F66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M112 142L160 118L190 88L200 97L169 131L120 168Z" fill="#F4EFE6" stroke="#1B2F66" stroke-width="2" stroke-linejoin="round"/><circle cx="197" cy="90" r="8" fill="#F4EFE6" stroke="#1B2F66" stroke-width="2"/><path d="M190 66L212 106" fill="none" stroke="#F4EFE6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M212 106L218 117" fill="none" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="188" cy="62" rx="7" ry="9" transform="rotate(-29 188 62)" fill="#FF4A1C"/><path d="M222 124C226 131 227 134 222 137C217 134 218 131 222 124Z" fill="#FF4A1C"/><g transform="translate(222 196) rotate(0) scale(1.75)" fill="#FF4A1C" stroke="#7A2509" stroke-width="1.6" stroke-linejoin="round"><path d="M-10 12 L-14 -13 L-6 -4 L0 -18 L6 -4 L14 -13 L10 12 Z"/><circle cx="-14" cy="-15" r="2.6"/><circle cx="0" cy="-20" r="2.6"/><circle cx="14" cy="-15" r="2.6"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><path d="M190 152V228M254 152V228M184 150H260" fill="none" stroke="#F4EFE6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" stroke-opacity=".8"/><path d="M288 168V188L272 222Q271 228 277 228H317Q323 228 322 222L306 188V168" fill="none" stroke="#F4EFE6" stroke-width="2.4" stroke-linejoin="round"/><path d="M280 208H314L321 223Q322 227 317 227H277Q272 227 273 223Z" fill="#FF4A1C"/><path d="M284 168H310" fill="none" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="297" cy="154" r="4" fill="#FF4A1C"/><circle cx="304" cy="140" r="2.8" fill="#FF4A1C"/></svg>
+          <div class="paso-h"><h3>Desarrollo de portafolio</h3><span class="mono est">Próximamente</span></div>
+          <p class="paso-f">Crea la ficha.</p>
+          <p>Productos nuevos con criterio y método: cada idea responde a un espacio del tablero y pasa por criterios claros para lanzar, ajustar o retirar.</p>
+        </li>
+        <li class="paso hoy reveal">
+          <svg class="paso-i" viewBox="0 0 360 270" role="img" aria-labelledby="i-blue"><title id="i-blue">Un tablero compara tus fichas con las de la competencia y muestra la jugada hacia un espacio libre</title><rect width="360" height="270" fill="#2E4FA6"/><g stroke="#F4EFE6" stroke-opacity=".12"><path d="M30 0V270"/><path d="M60 0V270"/><path d="M90 0V270"/><path d="M120 0V270"/><path d="M150 0V270"/><path d="M180 0V270"/><path d="M210 0V270"/><path d="M240 0V270"/><path d="M270 0V270"/><path d="M300 0V270"/><path d="M330 0V270"/><path d="M0 30H360"/><path d="M0 60H360"/><path d="M0 90H360"/><path d="M0 120H360"/><path d="M0 150H360"/><path d="M0 180H360"/><path d="M0 210H360"/><path d="M0 240H360"/></g><rect x="36" y="63" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="36" y="135" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="36" y="207" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="72" y="27" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="72" y="99" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="72" y="171" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="108" y="63" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="108" y="135" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="108" y="207" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="144" y="27" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="144" y="99" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="144" y="171" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="180" y="63" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="180" y="135" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="180" y="207" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="216" y="27" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="216" y="99" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="216" y="171" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="252" y="63" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="252" y="135" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="252" y="207" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="288" y="27" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="288" y="99" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="288" y="171" width="36" height="36" fill="#F4EFE6" fill-opacity=".07"/><rect x="36" y="27" width="288" height="216" fill="none" stroke="#F4EFE6" stroke-width="2"/><rect x="40" y="31" width="136" height="100" fill="none" fill-opacity=".16" stroke="#F4EFE6" stroke-width="1.5" stroke-dasharray="6 5"/><rect x="184" y="31" width="136" height="100" fill="none" fill-opacity=".16" stroke="#F4EFE6" stroke-width="1.5" stroke-dasharray="6 5"/><rect x="40" y="139" width="100" height="100" fill="none" fill-opacity=".16" stroke="#F4EFE6" stroke-width="1.5" stroke-dasharray="6 5"/><rect x="148" y="139" width="172" height="100" fill="#FF4A1C" fill-opacity=".16" stroke="#FF4A1C" stroke-width="1.5" stroke-dasharray="6 5"/><g transform="translate(126.0 80.0) rotate(0) scale(1)" fill="#FF4A1C" stroke="#7A2509" stroke-width="1.6" stroke-linejoin="round"><path d="M-10 12 L-14 -13 L-6 -4 L0 -18 L6 -4 L14 -13 L10 12 Z"/><circle cx="-14" cy="-15" r="2.6"/><circle cx="0" cy="-20" r="2.6"/><circle cx="14" cy="-15" r="2.6"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><g transform="translate(100.80000000000001 188.0) rotate(0) scale(1)" fill="#FF4A1C" stroke="#7A2509" stroke-width="1.6" stroke-linejoin="round"><path d="M-12 -18 H-7 V-13 H-2.5 V-18 H2.5 V-13 H7 V-18 H12 V-7 H8 V12 H-8 V-7 H-12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><g transform="translate(66.6 80.0) rotate(0) scale(1)" fill="#F4EFE6" stroke="#1B2F66" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="-11" r="7.5"/><path d="M-7 -3 L7 -3 L11 12 L-11 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><g transform="translate(302.4 80.0) rotate(0) scale(1)" fill="#F4EFE6" stroke="#1B2F66" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="-11" r="7.5"/><path d="M-7 -3 L7 -3 L11 12 L-11 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><g transform="translate(64.8 188.0) rotate(0) scale(1)" fill="#F4EFE6" stroke="#1B2F66" stroke-width="1.6" stroke-linejoin="round"><path d="M-12 -18 H-7 V-13 H-2.5 V-18 H2.5 V-13 H7 V-18 H12 V-7 H8 V12 H-8 V-7 H-12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><circle cx="234.0" cy="80.0" r="35" fill="#2E4FA6" stroke="#F4EFE6" stroke-width="5"/><path d="M260.0 106.0L286.0 132.0" fill="none" stroke="#F4EFE6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(234.0 83.0) rotate(0) scale(1.5)" fill="#F4EFE6" stroke="#1B2F66" stroke-width="1.6" stroke-linejoin="round"><path d="M-10 12 L-14 -13 L-6 -4 L0 -18 L6 -4 L14 -13 L10 12 Z"/><circle cx="-14" cy="-15" r="2.6"/><circle cx="0" cy="-20" r="2.6"/><circle cx="14" cy="-15" r="2.6"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><path d="M126.0 106.0V188.0H166.0" fill="none" stroke="#FF4A1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M-10 -6L0 0L-10 6Z" fill="#FF4A1C" transform="translate(176.0 188.0) rotate(0)"/><g transform="translate(198.0 188.0) rotate(0) scale(1)" fill="none" stroke="#FF4A1C" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="3 2.5"><path d="M-10 12 L-14 -13 L-6 -4 L0 -18 L6 -4 L14 -13 L10 12 Z"/><circle cx="-14" cy="-15" r="2.6"/><circle cx="0" cy="-20" r="2.6"/><circle cx="14" cy="-15" r="2.6"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></svg>
+          <div class="paso-h"><h3>Blueprint</h3><span class="mono est">El programa de hoy</span></div>
+          <p class="paso-f">Estudia la partida.</p>
+          <p>Tus marcas y las de la competencia en el mismo tablero: comparas, encuentras el espacio y decides cómo ganar.</p>
+        </li>
+        <li class="paso reveal">
+          <svg class="paso-i" viewBox="0 0 360 270" role="img" aria-labelledby="i-cal"><title id="i-cal">Un calendario donde tus fichas se mueven a fechas clave y sacan una ficha de la competencia</title><rect width="360" height="270" fill="#2E4FA6"/><g stroke="#F4EFE6" stroke-opacity=".12"><path d="M30 0V270"/><path d="M60 0V270"/><path d="M90 0V270"/><path d="M120 0V270"/><path d="M150 0V270"/><path d="M180 0V270"/><path d="M210 0V270"/><path d="M240 0V270"/><path d="M270 0V270"/><path d="M300 0V270"/><path d="M330 0V270"/><path d="M0 30H360"/><path d="M0 60H360"/><path d="M0 90H360"/><path d="M0 120H360"/><path d="M0 150H360"/><path d="M0 180H360"/><path d="M0 210H360"/><path d="M0 240H360"/></g><rect x="30" y="34" width="266" height="200" fill="#2E4FA6" stroke="#F4EFE6" stroke-width="2"/><rect x="30" y="34" width="266" height="32" fill="#F4EFE6"/><path d="M80 24V44" fill="none" stroke="#1B2F66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M80 24V44" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M163 24V44" fill="none" stroke="#1B2F66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M163 24V44" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M246 24V44" fill="none" stroke="#1B2F66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M246 24V44" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><rect x="45.0" y="50" width="8" height="8" fill="#2E4FA6"/><rect x="83.0" y="50" width="8" height="8" fill="#2E4FA6"/><rect x="121.0" y="50" width="8" height="8" fill="#2E4FA6"/><rect x="159.0" y="50" width="8" height="8" fill="#2E4FA6"/><rect x="197.0" y="50" width="8" height="8" fill="#2E4FA6"/><rect x="235.0" y="50" width="8" height="8" fill="#2E4FA6"/><rect x="273.0" y="50" width="8" height="8" fill="#2E4FA6"/><g stroke="#F4EFE6" stroke-opacity=".5"><path d="M68 66V234"/><path d="M106 66V234"/><path d="M144 66V234"/><path d="M182 66V234"/><path d="M220 66V234"/><path d="M258 66V234"/><path d="M30 108H296"/><path d="M30 150H296"/><path d="M30 192H296"/></g><rect x="107" y="67" width="36" height="40" fill="#FF4A1C" fill-opacity=".28" stroke="#FF4A1C" stroke-width="2"/><rect x="221" y="151" width="36" height="40" fill="#FF4A1C" fill-opacity=".28" stroke="#FF4A1C" stroke-width="2"/><path d="M49.0 147.0V87.0H99.0" fill="none" stroke="#FF4A1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M-10 -6L0 0L-10 6Z" fill="#FF4A1C" transform="translate(108.0 87.0) rotate(0)"/><path d="M183.0 213.0H239.0V200.0" fill="none" stroke="#FF4A1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M-10 -6L0 0L-10 6Z" fill="#FF4A1C" transform="translate(239.0 192.0) rotate(-90)"/><g transform="translate(49.0 171.0) rotate(0) scale(0.9)" fill="none" stroke="#FF4A1C" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="3 2.5"><path d="M-12 -18 H-7 V-13 H-2.5 V-18 H2.5 V-13 H7 V-18 H12 V-7 H8 V12 H-8 V-7 H-12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><g transform="translate(125.0 87.0) rotate(0) scale(0.9)" fill="#FF4A1C" stroke="#7A2509" stroke-width="1.6" stroke-linejoin="round"><path d="M-12 -18 H-7 V-13 H-2.5 V-18 H2.5 V-13 H7 V-18 H12 V-7 H8 V12 H-8 V-7 H-12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><g transform="translate(163.0 213.0) rotate(0) scale(0.9)" fill="none" stroke="#FF4A1C" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="3 2.5"><path d="M-10 12 L-7 0 L-13 -4 L-11 -9 L-3 -15 L-2 -21 L2 -16 C9 -14 13 -6 11 3 L10 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><g transform="translate(239.0 171.0) rotate(0) scale(0.9)" fill="#FF4A1C" stroke="#7A2509" stroke-width="1.6" stroke-linejoin="round"><path d="M-10 12 L-7 0 L-13 -4 L-11 -9 L-3 -15 L-2 -21 L2 -16 C9 -14 13 -6 11 3 L10 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><g transform="translate(201.0 87.0) rotate(0) scale(0.9)" fill="#F4EFE6" stroke="#1B2F66" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="-11" r="7.5"/><path d="M-7 -3 L7 -3 L11 12 L-11 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><g transform="translate(87.0 213.0) rotate(0) scale(0.9)" fill="#F4EFE6" stroke="#1B2F66" stroke-width="1.6" stroke-linejoin="round"><circle cx="0" cy="-11" r="7.5"/><path d="M-7 -3 L7 -3 L11 12 L-11 12 Z"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g><path d="M259.0 163.0Q300 112 318 128" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><g transform="translate(328 160) rotate(68) scale(1)" fill="#F4EFE6" stroke="#1B2F66" stroke-width="1.6" stroke-linejoin="round"><path d="M-10 12 L-14 -13 L-6 -4 L0 -18 L6 -4 L14 -13 L10 12 Z"/><circle cx="-14" cy="-15" r="2.6"/><circle cx="0" cy="-20" r="2.6"/><circle cx="14" cy="-15" r="2.6"/><rect x="-14" y="12" width="28" height="6" rx="1.5"/></g></svg>
+          <div class="paso-h"><h3>Desarrollo de efemérides</h3><span class="mono est">Próximamente</span></div>
+          <p class="paso-f">Haz la jugada.</p>
+          <p>Las fechas clave del año, trabajadas con anticipación: qué ficha mueves, con qué oferta y en qué fecha le ganas el lugar a la competencia.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -648,11 +687,11 @@
     <div class="wrap">
       <h2 id="t-faq" class="reveal">Lo que suelen preguntarnos</h2>
       <div class="faq">
-        <details><summary>¿Necesito un estudio de mercado para empezar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>No. Sin depender de estudios costosos: el tablero se arma con lo que tu equipo ya sabe y con conversaciones en tienda y con distribuidores. Si ya tienes un estudio, lo usamos. Lo que no se puede saber así te lo decimos, y si después quieres una encuesta o un panel, se suma como módulo aparte.</p></details>
+        <details><summary>¿Necesito un estudio de mercado para empezar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Puedes empezar con lo que tienes: el tablero se arma con lo que tu equipo sabe y con conversaciones en tienda y con distribuidores. Si ya tienes un estudio, lo usamos. Te decimos qué queda como supuesto, y si después quieres confirmarlo con una encuesta o un panel, se suma como módulo aparte.</p></details>
         <details><summary>¿Quién de mi equipo debe participar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Quienes toman y ejecutan las decisiones de marca: gerencia, mercadeo y comercial. Recomendamos que la persona de mercadeo esté en las 5 sesiones. Tu perfumista, o la de tu casa de fragancias, valida la ubicación en la rueda olfativa.</p></details>
-        <details><summary>¿Qué información tengo que entregar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>El listado de tus perfumes con precio y canal, y tu venta mensual por referencia con los descuentos. No pedimos costos ni márgenes en el programa base. Tu información es confidencial y no sale del proyecto.</p></details>
-        <details><summary>¿Sirve si mi marca no es de perfumería? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>No. El programa es para perfumería y solo para perfumería: preferimos ser expertos en una categoría que saber un poco de todas. Es donde tenemos trayectoria y donde la compra se decide más por lo que el perfume dice de quien lo usa que por su ficha técnica.</p></details>
-        <details><summary>¿Qué pasa cuando termina el programa? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Tu equipo queda con el plan, las plantillas y dos rutinas para seguir generando datos. Si después quieres confirmar algo con una encuesta o un panel, el plan se actualiza, no se rehace.</p></details>
+        <details><summary>¿Qué información tengo que entregar? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>El listado de tus perfumes con precio y canal, y tu venta mensual por referencia con los descuentos. El programa base trabaja con precio y venta; tus costos y márgenes se quedan contigo. Tu información es confidencial y se usa solo en el proyecto.</p></details>
+        <details><summary>¿Para qué categoría es? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Para perfumería: preferimos ser expertos en una categoría que saber un poco de todas. Es donde tenemos trayectoria y donde la compra se decide más por lo que el perfume dice de quien lo usa que por su ficha técnica.</p></details>
+        <details><summary>¿Qué pasa cuando termina el programa? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Tu equipo queda con el plan, las plantillas y dos rutinas para seguir generando datos. Si después quieres confirmar algo con una encuesta o un panel, el plan se actualiza sobre lo que ya construiste.</p></details>
       </div>
     </div>
   </section>
