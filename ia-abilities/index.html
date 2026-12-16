@@ -115,10 +115,25 @@
   .datos dd { margin: 0; font-weight: 700; }
   @media (max-width: 900px) { .formato { grid-template-columns: 1fr; gap: 44px; } }
   @media (max-width: 640px) { .datos div { grid-template-columns: 1fr; gap: 2px; } }
+  /* ---------- franja: edición abierta (se quita sola el 30 de enero de 2027) ---------- */
+  .franja { display: block; background: var(--fn-pizarra); color: var(--fn-crema); text-decoration: none; }
+  .franja .wrap { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 55px; padding-block: 8px; }
+  .franja .chev { color: var(--fn-naranja); }
+  .franja:focus-visible { outline: 2px solid var(--fn-naranja); outline-offset: -4px; }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+
+<a class="franja" id="franja" href="/ia-abilities/abierto/"><span class="wrap"><span><b>¿Vienes por el curso del sábado 30 de enero?</b> Aparta tu cupo aquí.</span><svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></span></a>
+<script>
+(function () {
+  var f = document.getElementById('franja');
+  if (new Date() >= new Date('2027-01-30T15:00:00-05:00')) { f.remove(); return; }
+  var v = new URLSearchParams(location.search).get('v');
+  if (v === 'naranja' || v === 'solo') f.href += '?v=' + v;
+})();
+</script>
 
 <div class="topbar-wrap">
   <header class="wrap topbar">

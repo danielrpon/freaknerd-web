@@ -304,6 +304,7 @@ def sitemap(entradas):
     urls.append('  <url><loc>%s/blueprint-cosmetica/</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % BASE)
     urls.append('  <url><loc>%s/portafolio/</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % BASE)
     urls.append('  <url><loc>%s/ia-abilities/</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % BASE)
+    urls.append('  <url><loc>%s/ia-abilities/abierto/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>' % BASE)
     urls.append('  <url><loc>%s/gobierno-datos-ia/</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % BASE)
     if entradas:
         urls.append('  <url><loc>%s/blog/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>'

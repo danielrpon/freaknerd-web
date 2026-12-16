@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA-abilities · Sábado 30 de enero · freaknerd</title>
+<meta name="description" content="Curso práctico de un día para usar la IA en tu trabajo con método. Sábado 30 de enero de 2027, presencial en Medellín o virtual. Empiezas desde lo básico y no necesitas programar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://freaknerd.co/ia-abilities/abierto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="freaknerd">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://freaknerd.co/ia-abilities/abierto/">
+<meta property="og:title" content="Ya tienes el carro. Aprende a manejarlo">
+<meta property="og:description" content="IA-abilities: un día para usar la IA en tu trabajo con método. Sábado 30 de enero de 2027, presencial en Medellín o virtual.">
+<meta property="og:image" content="https://freaknerd.co/assets/og-abierto.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../assets/programa.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"IA-abilities","description":"Curso práctico de un día para usar la IA en el trabajo con método, en cuatro niveles: Entender, Preguntar, Construir y Automatizar.","inLanguage":"es","provider":{"@type":"Organization","name":"freaknerd","url":"https://freaknerd.co/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Blended","startDate":"2027-01-30T07:30:00-05:00","endDate":"2027-01-30T15:00:00-05:00"}}
+</script>
+<style>
+  h2 .or { color: var(--fn-naranja-texto); }
+  .hero { padding-block: 55px 77px; }
+  .hero-in { grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 55px; }
+  .hero h1 { font-size: clamp(42px, 4.9vw, 66px); line-height: 1.1; }
+  @media (max-width: 900px) { .hero-in { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+  .cuando { list-style: none; margin: 22px 0 0; padding: 0; }
+  .cuando li { padding: 11px 0; border-top: 1px solid var(--fn-filete); display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
+  .cuando b { font-size: 18px; letter-spacing: -0.01em; }
+  .hero .cta { margin-top: 22px; }
+  .btn--g { height: 55px; font-size: 17px; padding: 0 22px; white-space: nowrap; }
+  @media (max-width: 340px) { .hero .btn--g, .inv-cta .btn--g, .close .btn--g { font-size: 14px; gap: 8px; padding: 0 12px; } }
+  @media (max-width: 400px) { .btn--g { font-size: 15px; padding: 0 16px; } }
+  .precio-linea { margin: 14px 0 0; color: var(--fn-piedra-osc); }
+  .precio-linea b { color: var(--fn-pizarra); }
+
+  /* ---------- el garaje: se abre una vez y el carro sale ---------- */
+  .garaje { position: relative; background: var(--fn-piedra); padding: 22px 22px 0; }
+  .gj { position: relative; aspect-ratio: 16 / 10; background: var(--fn-pizarra); overflow: hidden; }
+  .gj::after { content: ""; position: absolute; inset: auto 0 0; height: 5.5%; background: var(--fn-piedra-osc); }
+  .gj .carro { position: absolute; z-index: 1; left: 7%; bottom: 2.5%; width: 86%; }
+  .carro img, .carro canvas { display: block; width: 100%; height: auto; }
+  .carro canvas { position: absolute; inset: 0; opacity: 0; }
+  .carro.vivo canvas { opacity: 1; } .carro.vivo img { opacity: 0; }
+  .puerta { position: absolute; z-index: 2; inset: 0; transform: translateY(-88%); background: repeating-linear-gradient(to bottom, var(--fn-piedra-osc) 0 26px, var(--fn-pizarra) 26px 29px); }
+  .semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -22px; border-top: 1px solid var(--fn-reticula-en-piedra); color: var(--fn-crema); }
+  .semana span { text-align: center; padding: 11px 0; font: 500 16px/22px var(--fn-mono); border-left: 1px solid var(--fn-reticula-en-piedra); }
+  .semana span:first-child { border-left: 0; }
+  .semana i { display: block; font-style: normal; font-size: 12px; }
+  .semana .hoy { position: relative; background: var(--fn-naranja); color: var(--fn-pizarra); font-size: 20px; font-weight: 900; }
+  .semana .hoy i { font-size: 19px; font-weight: 900; }
+  .semana .hoy i { opacity: 1; }
+  .semana .hoy::after { content: ""; position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; background: var(--fn-crema); box-shadow: 0 0 0 2px var(--fn-piedra); z-index: 1; }
+
+  /* ---------- la misma IA, dos conductores ---------- */
+  .vias { margin-top: 44px; border-top: 2px solid var(--fn-pizarra); }
+  .via { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 15px 44px; padding: 28px 0 33px; border-bottom: 1px solid var(--fn-filete); align-items: end; }
+  .via p { margin: 0; }
+  .via .pide { font: 700 20px/30px var(--fn-font); letter-spacing: -0.01em; max-width: 34em; }
+  .via .da { line-height: 30px; color: var(--fn-piedra-osc); }
+  .via--2 .da { color: var(--fn-pizarra); font-weight: 900; }
+  .via canvas { grid-column: 1 / -1; display: block; width: 100%; aspect-ratio: 31 / 4.3; }
+  .vias-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 11px 22px; margin-top: 11px; min-height: 44px; }
+  .otra { font: 700 15px/22px var(--fn-font); color: var(--fn-pizarra); background: none; border: 0; padding: 11px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--fn-naranja); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .otra[hidden] { display: none; }
+  .ilus { margin: 0; color: var(--fn-piedra-osc); font-size: 14px; }
+
+  /* ---------- la caja de cambios ---------- */
+  .caja { display: grid; grid-template-columns: 308px minmax(0, 1fr); gap: 66px; margin-top: 44px; align-items: start; }
+  .reja { position: sticky; top: 132px; width: 308px; height: 352px; background: var(--fn-piedra); }
+  .reja svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .reja text { font: 900 38px var(--fn-font); fill: var(--fn-crema); opacity: .8; transition: opacity var(--fn-dur-hover) ease; }
+  .reja text.on { opacity: 1; }
+  .pomo { position: absolute; left: -33px; top: -33px; width: 66px; height: 66px; background: var(--fn-naranja); display: grid; place-items: center; font: 900 34px/1 var(--fn-font); letter-spacing: -0.05em; color: var(--fn-pizarra); transform: translate(99px, 88px); }
+  .pomo::after { content: ""; position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; background: var(--fn-crema); box-shadow: 0 0 0 2px var(--fn-piedra); }
+  .marchas { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fn-pizarra); }
+  .marchas li { border-bottom: 1px solid var(--fn-filete); }
+  .marchas button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 55px minmax(0, 1fr); padding: 22px 22px 22px 0; cursor: pointer; transition: background-color var(--fn-dur-hover) ease, padding-left var(--fn-dur-hover) var(--fn-ease); }
+  .marchas button:focus-visible { outline: 2px solid var(--fn-pizarra); outline-offset: 3px; }
+  .marchas .n { font: 900 33px/33px var(--fn-font); letter-spacing: -0.03em; }
+  .marchas .t { display: block; font: 900 22px/33px var(--fn-font); letter-spacing: -0.02em; }
+  .marchas .q { display: block; margin-top: 4px; max-width: 58ch; }
+  .marchas .l { display: block; margin-top: 11px; font-weight: 700; }
+  .marchas .l b { color: var(--fn-naranja-texto); }
+  @media (min-width: 901px) { .marchas button[aria-pressed="true"] { background: var(--fn-naranja-tinte); padding-left: 22px; } .marchas button[aria-pressed="true"] .l b { color: var(--fn-pizarra); } }
+  @media (max-width: 900px) { .caja { grid-template-columns: 1fr; } .reja { display: none; } .marchas button { cursor: auto; } }
+
+  .oficios { list-style: none; margin: 44px 0 0; padding: 0; border-top: 2px solid var(--fn-pizarra); columns: 2; column-gap: 66px; }
+  .oficios li { break-inside: avoid; padding: 15px 0; border-bottom: 1px solid var(--fn-filete); }
+  .oficios b { display: block; font-size: 20px; line-height: 30px; letter-spacing: -0.02em; }
+  @media (max-width: 760px) { .oficios { columns: 1; } }
+
+  .guias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 66px; margin-top: 44px; }
+  .guia-p { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: start; }
+  .guia-p img { width: 132px; height: 132px; object-fit: cover; display: block; }
+  .guia-p p { margin: 4px 0 0; }
+  @media (max-width: 760px) { .guias { grid-template-columns: 1fr; } .guia-p { grid-template-columns: 99px minmax(0, 1fr); } .guia-p img { width: 99px; height: 99px; } }
+
+  /* ---------- el día y la inversión ---------- */
+  .dia { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 66px; margin-top: 44px; align-items: start; }
+  .datos { margin: 0; border-top: 2px solid var(--fn-pizarra); }
+  .datos div { display: grid; grid-template-columns: 121px minmax(0, 1fr); gap: 22px; padding: 15px 0; border-bottom: 1px solid var(--fn-filete); }
+  .datos dt { font-weight: 900; } .datos dd { margin: 0; }
+  .inv { background: var(--fn-crema-2); }
+  .inv .op { padding: 22px; position: relative; }
+  .inv .op p { margin: 0; }
+  .inv .v { font: 900 44px/55px var(--fn-font); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .inv .op.act { background: var(--fn-naranja-tinte); box-shadow: inset 0 0 0 var(--fn-sel-borde) var(--fn-naranja); }
+  .inv .op.act::after { content: ""; position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; background: var(--fn-naranja); box-shadow: 0 0 0 2px var(--fn-crema); z-index: 1; }
+  .inv .op:not(.act) .v { font-size: 30px; line-height: 44px; }
+  .inv .op.fue { color: var(--fn-piedra-osc); } .inv .op.fue .v { text-decoration: line-through; text-decoration-thickness: 2px; }
+  .inv-cta { padding: 22px; } .inv-cta .btn { width: 100%; justify-content: space-between; }
+  @media (max-width: 900px) { .dia { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+  @media (max-width: 480px) { .datos div { grid-template-columns: 1fr; gap: 2px; } }
+  @media (max-width: 374px) { .inv-cta { padding: 16px 11px; } .inv-cta .btn { padding-inline: 14px; gap: 8px; white-space: normal; } .fija .btn { padding-inline: 14px; gap: 8px; } }
+
+  /* ---------- barra fija en celular ---------- */
+  .fija { display: none; }
+  @media (max-width: 640px) {
+    .hero { padding-block: 33px 55px; } .hero-in { gap: 33px; }
+    .hero h1 { font-size: clamp(36px, 10.6vw, 46px); }
+    .semana { margin: 0 -11px; } .garaje { padding: 11px 11px 0; }
+    .via { grid-template-columns: 1fr; gap: 4px; } .via canvas { margin-top: 11px; aspect-ratio: 23 / 4.3; }
+    .fija { display: flex; position: fixed; z-index: 20; inset: auto 0 0; align-items: center; justify-content: space-between; gap: 11px; padding: 11px 16px calc(11px + env(safe-area-inset-bottom)); background: var(--fn-crema); border-top: 2px solid var(--fn-pizarra); transform: translateY(110%); visibility: hidden; transition: transform 240ms var(--fn-ease), visibility 0s 240ms; }
+    .fija.ver { transform: none; visibility: visible; transition: transform 240ms var(--fn-ease); }
+    .fija p { margin: 0; font-size: 14px; line-height: 20px; } .fija b { display: block; font-size: 16px; }
+    .pie { padding-bottom: 77px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fija, .fija.ver, .marchas button { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="topbar-wrap">
+  <header class="wrap topbar">
+    <div class="miga"><a class="wm" href="/" aria-label="freaknerd, inicio">freaknerd<i></i></a><span class="mono miga-t" aria-hidden="true">/ IA-abilities</span></div>
+    <nav aria-label="Secciones">
+      <a class="nav opt" href="#niveles">Qué aprendes</a>
+      <a class="nav opt" href="#dia">El día y el precio</a>
+      <a class="nav opt" href="#preguntas">Preguntas</a>
+      <a class="nav nav--cta" data-wa href="https://wa.me/573117191394?text=Hola%2C%20quiero%20apartar%20mi%20cupo%20en%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer">Apartar cupo <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
+    </nav>
+  </header>
+</div>
+
+<main id="top">
+
+  <section class="hero" id="hero" aria-labelledby="t-hero">
+    <div class="wrap hero-in">
+      <div>
+        <h1 id="t-hero">Ya tienes el carro. Aprende a <span class="sel">manejarlo</span></h1>
+        <p class="lead"><b>IA-abilities</b> es un día de práctica para usar la IA en tu trabajo con método. Empiezas desde lo básico y no necesitas saber programar.</p>
+        <ul class="cuando">
+          <li><b>Sábado 30 de enero de 2027</b> <span>7:30 a. m. a 3:00 p. m.</span></li>
+          <li><b>Presencial o virtual</b> <span>Medellín, Colombia. Sede por confirmar</span></li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn--g" data-wa href="https://wa.me/573117191394?text=Hola%2C%20quiero%20apartar%20mi%20cupo%20en%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer"><span data-cta>Aparta tu cupo por WhatsApp</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
+        </div>
+        <p class="precio-linea" data-precio><b>$599.000 en preventa</b> hasta el 30 de diciembre. Después, $749.000.</p>
+      </div>
+
+      <div class="garaje" aria-hidden="true">
+        <div class="gj" id="gj">
+          <div class="carro" id="c-hero"><img src="../../assets/carro.webp" width="1100" height="403" alt=""><canvas></canvas></div>
+          <div class="puerta" id="puerta"></div>
+        </div>
+        <div class="semana"><span><i>L</i>25</span><span><i>M</i>26</span><span><i>M</i>27</span><span><i>J</i>28</span><span><i>V</i>29</span><span class="hoy"><i>S</i>30</span><span><i>D</i>31</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-dos">
+    <div class="wrap">
+      <h2 id="t-dos">La misma IA. <span class="or">Dos conductores</span></h2>
+      <p class="lead dim">Los dos pagan el mismo plan. Cambia lo que le dicen.</p>
+      <div class="vias" id="vias">
+        <div class="via via--1">
+          <p class="pide">"Prepárame la reunión."</p><p class="da">Recibe una agenda genérica.</p>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="via via--2">
+          <p class="pide">"Prepárame la reunión. Es con un cliente nuevo. Quiero salir con una fecha. Pregúntame lo que falte."</p><p class="da">Recibe la agenda de esa reunión.</p>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <div class="vias-pie"><p class="ilus">Ejemplo ilustrativo.</p><button class="otra" id="otra" type="button" hidden>Repetir la carrera</button></div>
+    </div>
+  </section>
+
+  <section id="niveles" aria-labelledby="t-niv">
+    <div class="wrap">
+      <h2 id="t-niv">Cuatro cambios, y en cada uno <span class="or">te llevas algo hecho</span></h2>
+      <div class="caja">
+        <div class="reja" id="reja" aria-hidden="true">
+          <svg viewBox="0 0 308 352"><path d="M99 88V264M209 88V264M99 176H209" stroke="#2C312E" stroke-width="33" stroke-linecap="square" fill="none"/><text x="33" y="101" class="on">1</text><text x="33" y="277">2</text><text x="251" y="101">3</text><text x="251" y="277">4</text></svg>
+          <span class="pomo" id="pomo">fn</span>
+        </div>
+        <ol class="marchas" id="marchas">
+          <li><button type="button" aria-pressed="true"><span class="n">1</span><span><span class="t">Entender</span><span class="q">Qué puede y qué no puede hacer la IA, por qué inventa y qué datos puedes usar. Después, planear antes de pedir.</span><span class="l"><b>Te llevas</b> tres pedidos listos para tu trabajo.</span></span></button></li>
+          <li><button type="button" aria-pressed="false"><span class="n">2</span><span><span class="t">Preguntar</span><span class="q">Darle contexto, ponerle límites y revisar lo que entrega, a partir de un archivo.</span><span class="l"><b>Te llevas</b> un análisis hecho y verificado por ti.</span></span></button></li>
+          <li><button type="button" aria-pressed="false"><span class="n">3</span><span><span class="t">Construir</span><span class="q">Lo que repites cada semana se convierte en un asistente que ya conoce tus instrucciones.</span><span class="l"><b>Te llevas</b> un asistente propio, ya probado.</span></span></button></li>
+          <li><button type="button" aria-pressed="false"><span class="n">4</span><span><span class="t">Automatizar</span><span class="q">Ves en vivo cómo la IA se conecta con otras aplicaciones y escoges por dónde empezar.</span><span class="l"><b>Te llevas</b> un plan con fecha para automatizar tu primer proceso.</span></span></button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-para">
+    <div class="wrap">
+      <h2 id="t-para">Sirve para <span class="or">lo que haces tú</span></h2>
+      <ul class="oficios">
+        <li><b>Ventas</b>La presentación para un cliente</li>
+        <li><b>Mercadeo</b>El brief de una campaña</li>
+        <li><b>Diseño y cultura</b>La propuesta de un proyecto</li>
+        <li><b>Administración</b>El control de gastos y pendientes</li>
+      </ul>
+      <div class="nota"><p><b>Los fundamentos sirven para cualquier IA.</b> Los ejercicios los haces en Claude: chat, archivos y proyectos. Practicamos con datos ficticios, para que nada de tu empresa salga de ella.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-guias">
+    <div class="wrap">
+      <h2 id="t-guias">Los <span class="or">pilotos</span></h2>
+      <div class="guias">
+        <div class="guia-p"><img src="../../assets/p-daniel.jpg?v=2026-09-27" alt="Daniel Restrepo" width="132" height="132" loading="lazy"><div><h3>Daniel Restrepo</h3><p>Magíster en Administración y especialista en Analítica de Datos. Fue gerente general de una compañía de fragancias y hoy ayuda a empresas a ordenar su operación con datos e IA.</p></div></div>
+        <div class="guia-p"><img src="../../assets/p-juan.jpg?v=2" alt="Juan Gonzalo Tamayo" width="132" height="132" loading="lazy"><div><h3>Juan Gonzalo Tamayo</h3><p>Ingeniero publicitario con máster en IA y más de 25 años en mercadeo, marca y comunicación, en empresas como Sura, Avon y Natura. Líder en transformación digital en consumo masivo.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dia" aria-labelledby="t-dia">
+    <div class="wrap">
+      <h2 id="t-dia">Un sábado, <span class="or">con las manos en el timón</span></h2>
+      <div class="dia">
+        <dl class="datos">
+          <div><dt>Fecha</dt><dd>Sábado 30 de enero de 2027</dd></div>
+          <div><dt>Horario</dt><dd>7:30 a. m. a 3:00 p. m., con pausas entre bloques</dd></div>
+          <div><dt>Modalidad</dt><dd>Presencial en Medellín, Colombia (sede por confirmar), o virtual, en la misma sesión</dd></div>
+          <div><dt>Incluye</dt><dd>Memorias, certificado y acceso a la grabación durante 6 meses. En la sede, refrigerios y estación de café.</dd></div>
+          <div><dt>Lo que traes</dt><dd>Tu computador y una cuenta de Claude. Recomendamos Claude Pro durante ese mes: cuesta US$20, se paga directamente a Claude y es aparte del curso.</dd></div>
+        </dl>
+        <div class="inv">
+          <div class="op act" id="p-pre"><p><b>Preventa</b></p><p class="v">$599.000</p><p>Hasta el 30 de diciembre de 2026</p></div>
+          <div class="op" id="p-full"><p><b>Desde el 31 de diciembre</b></p><p class="v">$749.000</p></div>
+          <div class="inv-cta"><a class="btn btn--g" data-wa href="https://wa.me/573117191394?text=Hola%2C%20quiero%20apartar%20mi%20cupo%20en%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer"><span data-cta>Aparta tu cupo por WhatsApp</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" aria-labelledby="t-faq">
+    <div class="wrap">
+      <h2 id="t-faq">Antes de apartar tu cupo</h2>
+      <div class="faq">
+        <details><summary>¿Y si apenas empiezo con la IA? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Es para ti. Empezamos desde cero y avanzamos un cambio a la vez. No necesitas saber programar.</p></details>
+        <details><summary>¿Sirve si uso ChatGPT, Gemini o Copilot? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Sí. Pedir bien, dar contexto y verificar funciona igual en cualquiera. Los ejercicios del día los hacemos en Claude, para avanzar todos al mismo ritmo.</p></details>
+        <details><summary>¿Tengo que pagar Claude? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Lo recomendamos solo para ese mes. El plan gratis tiene un tope de uso que se puede agotar durante la jornada; Claude Pro cuesta US$20 y lo puedes cancelar después.</p></details>
+        <details><summary>¿Cómo funciona la modalidad virtual? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Te conectas en vivo a la misma sesión y haces los mismos ejercicios. También recibes memorias, certificado y 6 meses de acceso a la grabación.</p></details>
+        <details><summary>¿Lo hacen para empresas? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Sí, con los procesos y los ejemplos de tu equipo. Mira <a class="link2" href="/ia-abilities/">IA-abilities para empresas</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="cierre" aria-labelledby="t-close">
+    <div class="wrap">
+      <span class="celda" aria-hidden="true"></span>
+      <h2 id="t-close">Sácalo del garaje el 30 de enero</h2>
+      <p class="lead">Escríbenos, cuéntanos a qué te dedicas y te contamos cómo apartar tu cupo.</p>
+      <div class="cta">
+        <a class="btn btn--inv btn--g" data-wa href="https://wa.me/573117191394?text=Hola%2C%20quiero%20apartar%20mi%20cupo%20en%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer"><span data-cta>Aparta tu cupo por WhatsApp</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
+        <a class="link2" href="mailto:contacto@freaknerd.co?subject=IA-abilities%2030%20de%20enero">contacto@freaknerd.co</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap pie-in">
+    <span>&copy; 2026 <a class="wm" href="/" aria-label="freaknerd, inicio">freaknerd<i></i></a></span>
+    <span class="foot-links"><a href="/ia-abilities/">Para empresas</a><a href="/">Inicio</a><a href="https://instagram.com/freaknerd.co" target="_blank" rel="noopener noreferrer">@freaknerd.co</a></span>
+  </div>
+  <div class="wrap" style="padding-bottom:33px;font-size:14px">Curso independiente. Claude es una marca de Anthropic.</div>
+</footer>
+
+<div class="fija" id="fija"><p data-corto><b>$599.000</b>Preventa, hasta el 30 dic</p><a class="btn" data-wa href="https://wa.me/573117191394?text=Hola%2C%20quiero%20apartar%20mi%20cupo%20en%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer">Apartar cupo <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a></div>
+
+<script src="../../assets/programa.js"></script>
+<script type="module" src="abierto.js"></script>
+</body>
+</html>
