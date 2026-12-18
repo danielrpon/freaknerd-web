@@ -114,6 +114,10 @@
   .inv .op { padding: 22px; position: relative; }
   .inv .op p { margin: 0; }
   .inv .v { font: 900 44px/55px var(--fn-font); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .mods { margin: 4px 0; }
+  .mods div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 22px; }
+  .mods dd { margin: 0; }
+  @media (max-width: 374px) { .mods div { display: block; } }
   .inv .op.act { background: var(--fn-naranja-tinte); box-shadow: inset 0 0 0 var(--fn-sel-borde) var(--fn-naranja); }
   .inv .op.act::after { content: ""; position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; background: var(--fn-naranja); box-shadow: 0 0 0 2px var(--fn-crema); z-index: 1; }
   .inv .op:not(.act) .v { font-size: 30px; line-height: 44px; }
@@ -147,7 +151,7 @@
       <a class="nav opt" href="#niveles">Qué aprendes</a>
       <a class="nav opt" href="#dia">El día y el precio</a>
       <a class="nav opt" href="#preguntas">Preguntas</a>
-      <a class="nav nav--cta" data-wa href="https://wa.me/573117191394?text=Hola%2C%20quiero%20apartar%20mi%20cupo%20en%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer">Apartar cupo <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
+      <a class="nav nav--cta" data-ins href="inscripcion/">Apartar cupo <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
     </nav>
   </header>
 </div>
@@ -164,9 +168,9 @@
           <li><b>Presencial o virtual</b> <span>Medellín, Colombia. Sede por confirmar</span></li>
         </ul>
         <div class="cta">
-          <a class="btn btn--g" data-wa href="https://wa.me/573117191394?text=Hola%2C%20quiero%20apartar%20mi%20cupo%20en%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer"><span data-cta>Aparta tu cupo por WhatsApp</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
+          <a class="btn btn--g" data-ins href="inscripcion/"><span data-cta>Inscríbete y reserva tu cupo</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
         </div>
-        <p class="precio-linea" data-precio><b>$599.000 en preventa</b> hasta el 30 de diciembre. Después, $749.000.</p>
+        <p class="precio-linea" data-precio><b>Preventa: $599.000 presencial o $539.000 virtual</b>, hasta el 30 de diciembre. Después, $749.000 presencial o $674.000 virtual.</p>
       </div>
 
       <div class="garaje" aria-hidden="true">
@@ -250,9 +254,9 @@
           <div><dt>Lo que traes</dt><dd>Tu computador y una cuenta de Claude. Recomendamos Claude Pro durante ese mes: cuesta US$20, se paga directamente a Claude y es aparte del curso.</dd></div>
         </dl>
         <div class="inv">
-          <div class="op act" id="p-pre"><p><b>Preventa</b></p><p class="v">$599.000</p><p>Hasta el 30 de diciembre de 2026</p></div>
-          <div class="op" id="p-full"><p><b>Desde el 31 de diciembre</b></p><p class="v">$749.000</p></div>
-          <div class="inv-cta"><a class="btn btn--g" data-wa href="https://wa.me/573117191394?text=Hola%2C%20quiero%20apartar%20mi%20cupo%20en%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer"><span data-cta>Aparta tu cupo por WhatsApp</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a></div>
+          <div class="op act" id="p-pre"><p><b>Preventa</b></p><dl class="mods"><div><dt>Presencial</dt><dd class="v">$599.000</dd></div><div><dt>Virtual</dt><dd class="v">$539.000</dd></div></dl><p>Hasta el 30 de diciembre de 2026</p></div>
+          <div class="op" id="p-full"><p><b>Desde el 31 de diciembre</b></p><dl class="mods"><div><dt>Presencial</dt><dd class="v">$749.000</dd></div><div><dt>Virtual</dt><dd class="v">$674.000</dd></div></dl></div>
+          <div class="inv-cta"><a class="btn btn--g" data-ins href="inscripcion/"><span data-cta>Inscríbete y reserva tu cupo</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a></div>
         </div>
       </div>
     </div>
@@ -265,7 +269,8 @@
         <details><summary>¿Y si apenas empiezo con la IA? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Es para ti. Empezamos desde cero y avanzamos un cambio a la vez. No necesitas saber programar.</p></details>
         <details><summary>¿Sirve si uso ChatGPT, Gemini o Copilot? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Sí. Pedir bien, dar contexto y verificar funciona igual en cualquiera. Los ejercicios del día los hacemos en Claude, para avanzar todos al mismo ritmo.</p></details>
         <details><summary>¿Tengo que pagar Claude? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Lo recomendamos solo para ese mes. El plan gratis tiene un tope de uso que se puede agotar durante la jornada; Claude Pro cuesta US$20 y lo puedes cancelar después.</p></details>
-        <details><summary>¿Cómo funciona la modalidad virtual? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Te conectas en vivo a la misma sesión y haces los mismos ejercicios. También recibes memorias, certificado y 6 meses de acceso a la grabación.</p></details>
+        <details><summary>¿Cómo funciona la modalidad virtual? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Te conectas en vivo a la misma sesión y haces los mismos ejercicios. También recibes memorias, certificado y 6 meses de acceso a la grabación. Cuesta $539.000 en preventa, hasta el 30 de diciembre de 2026, y $674.000 después.</p></details>
+        <details><summary>¿Y si pago y no puedo asistir? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Si nos avisas al menos 48 horas antes del curso, a más tardar el jueves 28 de enero a las 7:30 a. m., te devolvemos el dinero. La devolución puede tardar hasta 15 días hábiles. Escríbenos por WhatsApp o a contacto@freaknerd.co.</p></details>
         <details><summary>¿Lo hacen para empresas? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Sí, con los procesos y los ejemplos de tu equipo. Mira <a class="link2" href="/ia-abilities/">IA-abilities para empresas</a>.</p></details>
       </div>
     </div>
@@ -275,9 +280,10 @@
     <div class="wrap">
       <span class="celda" aria-hidden="true"></span>
       <h2 id="t-close">Sácalo del garaje el 30 de enero</h2>
-      <p class="lead">Escríbenos, cuéntanos a qué te dedicas y te contamos cómo apartar tu cupo.</p>
+      <p class="lead">Llena el formulario, haz la transferencia y reserva tu cupo. Si tienes dudas, escríbenos por WhatsApp.</p>
       <div class="cta">
-        <a class="btn btn--inv btn--g" data-wa href="https://wa.me/573117191394?text=Hola%2C%20quiero%20apartar%20mi%20cupo%20en%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer"><span data-cta>Aparta tu cupo por WhatsApp</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
+        <a class="btn btn--inv btn--g" data-ins href="inscripcion/"><span data-cta>Inscríbete y reserva tu cupo</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
+        <a class="link2" data-wa href="https://wa.me/573117191394?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp</a>
         <a class="link2" href="mailto:contacto@freaknerd.co?subject=IA-abilities%2030%20de%20enero">contacto@freaknerd.co</a>
       </div>
     </div>
@@ -292,7 +298,7 @@
   <div class="wrap" style="padding-bottom:33px;font-size:14px">Curso independiente. Claude es una marca de Anthropic.</div>
 </footer>
 
-<div class="fija" id="fija"><p data-corto><b>$599.000</b>Preventa, hasta el 30 dic</p><a class="btn" data-wa href="https://wa.me/573117191394?text=Hola%2C%20quiero%20apartar%20mi%20cupo%20en%20IA-abilities%2C%20s%C3%A1bado%2030%20de%20enero." target="_blank" rel="noopener noreferrer">Apartar cupo <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a></div>
+<div class="fija" id="fija"><p data-corto><b>Desde $539.000</b>Preventa, hasta el 30 dic</p><a class="btn" data-ins href="inscripcion/">Apartar cupo <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a></div>
 
 <script src="../../assets/programa.js"></script>
 <script type="module" src="abierto.js"></script>

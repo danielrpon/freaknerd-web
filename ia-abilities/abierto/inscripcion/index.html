@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscripción · IA-abilities · freaknerd</title>
+<meta name="description" content="Inscríbete en IA-abilities, sábado 30 de enero de 2027, presencial en Medellín o virtual.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../assets/programa.css">
+<style>
+  main { padding-block: 55px 88px; }
+  .col { max-width: 704px; }
+  h1 { font-size: clamp(34px, 4.9vw, 54px); line-height: 1.12; }
+  form, #listo { margin-top: 44px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend, .campo > label { display: block; padding: 0; font-weight: 900; }
+  .campo { margin-bottom: 22px; }
+  .par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+  .opc { font-weight: 500; color: var(--fn-piedra-osc); }
+  .campo input, .campo textarea { display: block; width: 100%; margin-top: 8px; padding: 13px 14px; min-height: 52px; font: 500 16px/24px var(--fn-font); color: var(--fn-pizarra); background: #fff; border: 1px solid var(--fn-piedra); border-radius: 0; }
+  .campo textarea { min-height: 99px; resize: vertical; }
+  [aria-invalid="true"] { border: 2px solid var(--fn-naranja-texto) !important; }
+  .err { margin: 6px 0 0; font-size: 15px; font-weight: 700; color: var(--fn-naranja-texto); }
+  .err:empty { display: none; }
+  .grupo { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 11px; margin-top: 8px; }
+  .op { position: relative; display: block; cursor: pointer; padding: 14px 16px; background: var(--fn-crema-2); box-shadow: inset 0 0 0 1px var(--fn-piedra); transition: transform var(--fn-dur-press) cubic-bezier(.23,1,.32,1); }
+  .op:active { transform: scale(.98); }
+  .op input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .op b { display: block; }
+  .op .v { font: 900 26px/33px var(--fn-font); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .op:has(:checked) { background: var(--fn-naranja-tinte); box-shadow: inset 0 0 0 var(--fn-sel-borde) var(--fn-naranja); }
+  .op:has(:focus-visible) { outline: 2px solid var(--fn-pizarra); outline-offset: 3px; }
+  .si { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; padding: 13px 0; cursor: pointer; }
+  .si input { width: 24px; height: 24px; margin: 0; accent-color: var(--fn-pizarra); }
+  .permisos { border-top: 1px solid var(--fn-filete); padding-top: 9px; }
+  .permisos details { margin: 4px 0 22px 38px; }
+  .permisos summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-decoration-color: var(--fn-naranja); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .btn { height: 55px; font-size: 17px; padding: 0 22px; }
+  .btn[disabled] { opacity: .65; cursor: progress; }
+  #aviso { margin: 22px 0 0; padding: 16px; background: var(--fn-naranja-tinte); max-width: none; }
+  .trampa { position: absolute; left: -9999px; }
+  .pago { margin: 22px 0 0; border-top: 2px solid var(--fn-pizarra); }
+  .pago div { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 4px 22px; align-items: center; min-height: 55px; padding: 8px 0; border-bottom: 1px solid var(--fn-filete); }
+  .pago dt { font-weight: 900; } .pago dd { margin: 0; overflow-wrap: anywhere; }
+  .pago .g { font: 900 26px/33px var(--fn-font); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .copia { font: 700 15px/22px var(--fn-font); min-height: 44px; min-width: 77px; padding: 0 12px; color: var(--fn-pizarra); background: var(--fn-crema-2); border: 0; cursor: pointer; transition: transform var(--fn-dur-press) cubic-bezier(.23,1,.32,1); }
+  .copia:active { transform: scale(.97); }
+  [hidden] { display: none !important; }
+  @media (max-width: 560px) { .par { grid-template-columns: 1fr; } .grupo--3 { --n: 1 !important; } .btn { width: 100%; justify-content: space-between; } .pago div { grid-template-columns: minmax(0, 1fr) auto; } .pago dt { grid-column: 1 / -1; } }
+  @media (max-width: 350px) { .grupo { --n: 1 !important; } }
+  @media (prefers-reduced-motion: reduce) { .op, .copia { transition: none; } }
+</style>
+</head>
+<body>
+<div class="topbar-wrap"><header class="wrap topbar">
+  <div class="miga"><a class="wm" href="/" aria-label="freaknerd, inicio">freaknerd<i></i></a></div>
+  <nav aria-label="Secciones"><a class="nav" href="../">Volver al curso</a></nav>
+</header></div>
+
+<main class="wrap"><div class="col">
+  <div id="pide">
+    <h1>Inscríbete en IA-abilities</h1>
+    <p class="lead">Sábado 30 de enero de 2027, 7:30 a. m. a 3:00 p. m. Al enviar el formulario ves los datos para pagar y reservar tu cupo.</p>
+    <noscript><p id="aviso">Para inscribirte aquí necesitas activar JavaScript. También puedes escribirnos a <a href="mailto:contacto@freaknerd.co">contacto@freaknerd.co</a>.</p></noscript>
+    <form id="f" novalidate>
+      <fieldset class="campo" id="g-modalidad"><legend>¿Cómo quieres asistir?</legend>
+        <div class="grupo">
+          <label class="op"><input type="radio" name="modalidad" value="Presencial" aria-describedby="e-modalidad"><b>Presencial</b><span class="v" data-v="Presencial">$599.000</span></label>
+          <label class="op"><input type="radio" name="modalidad" value="Virtual" aria-describedby="e-modalidad"><b>Virtual</b><span class="v" data-v="Virtual">$539.000</span></label>
+        </div>
+        <p class="err" id="e-modalidad"></p>
+        <p class="dim" id="vigencia" style="margin:8px 0 0">Precio de preventa, hasta el 30 de diciembre de 2026.</p>
+      </fieldset>
+      <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" autocomplete="name" maxlength="100" aria-describedby="e-nombre"><p class="err" id="e-nombre"></p></div>
+      <div class="par">
+        <div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" maxlength="120" aria-describedby="e-correo"><p class="err" id="e-correo"></p></div>
+        <div class="campo"><label for="celular">Celular con WhatsApp</label><input id="celular" name="celular" type="tel" autocomplete="tel" maxlength="25" aria-describedby="e-celular"><p class="err" id="e-celular"></p></div>
+        <div class="campo"><label for="profesion">Profesión u oficio</label><input id="profesion" name="profesion" maxlength="100" aria-describedby="e-profesion"><p class="err" id="e-profesion"></p></div>
+        <div class="campo"><label for="empresa">Empresa <span class="opc">(opcional)</span></label><input id="empresa" name="empresa" autocomplete="organization" maxlength="100"></div>
+      </div>
+      <fieldset class="campo" id="g-uso"><legend>¿Cuánto usas la IA hoy?</legend>
+        <div class="grupo grupo--3" style="--n:3">
+          <label class="op"><input type="radio" name="uso" value="Todavía no la uso" aria-describedby="e-uso">Todavía no la uso</label>
+          <label class="op"><input type="radio" name="uso" value="De vez en cuando" aria-describedby="e-uso">De vez en cuando</label>
+          <label class="op"><input type="radio" name="uso" value="Todos los días" aria-describedby="e-uso">Todos los días</label>
+        </div><p class="err" id="e-uso"></p>
+      </fieldset>
+      <div class="campo"><label for="resolver">¿Qué tarea de tu trabajo te gustaría resolver con IA? <span class="opc">(opcional)</span></label><textarea id="resolver" name="resolver" maxlength="500"></textarea></div>
+      <div class="trampa" aria-hidden="true"><label>No llenar <input name="sitio" tabindex="-1" autocomplete="off"></label></div>
+      <div class="permisos">
+        <label class="si"><input type="checkbox" name="datos" id="datos" aria-describedby="e-datos"><span>Autorizo a Freaknerd a usar mis datos para gestionar mi inscripción y contactarme sobre este curso.</span></label>
+        <p class="err" id="e-datos"></p>
+        <label class="si"><input type="checkbox" name="imagen"><span>Autorizo que mi imagen y mi voz aparezcan en la grabación que reciben los participantes. <span class="opc">(opcional)</span></span></label>
+        <details><summary>Cómo tratamos tus datos</summary>
+          <p>El responsable es Daniel Restrepo Núñez, de Freaknerd. Usamos tus datos para la inscripción, el pago, el certificado y la preparación de los ejercicios. Los guardamos en una hoja privada de Google que solo ve el equipo del curso, y no los vendemos.</p>
+          <p>Puedes conocer, actualizar, corregir o eliminar tus datos, y retirar tu autorización, escribiendo a <a href="mailto:contacto@freaknerd.co">contacto@freaknerd.co</a>. También puedes presentar una queja ante la Superintendencia de Industria y Comercio (Ley 1581 de 2012).</p>
+        </details>
+      </div>
+      <p>El cupo se reserva con el pago completo. Si nos avisas al menos 48 horas antes del curso, a más tardar el jueves 28 de enero a las 7:30 a. m., te devolvemos el dinero. La devolución puede tardar hasta 15 días hábiles.</p>
+      <button class="btn" id="enviar"><span>Enviar y ver datos de pago</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></button>
+      <p id="aviso" role="alert" hidden></p>
+    </form>
+  </div>
+
+  <div id="listo" hidden>
+    <h1 tabindex="-1" id="t-listo">Recibimos tus datos. Falta el pago</h1>
+    <p class="lead">Transfiere el valor completo a esta cuenta y envíanos el comprobante por WhatsApp. Tu cupo queda reservado cuando confirmemos el pago.</p>
+    <dl class="pago">
+      <div><dt>Valor</dt><dd class="g" id="p-valor"></dd></div>
+      <div><dt id="p-tipo"></dt><dd class="g" id="p-numero"></dd><button type="button" class="copia" id="copia">Copiar</button></div>
+      <div><dt>Titular</dt><dd id="p-titular"></dd></div>
+      <div><dt>Modalidad</dt><dd id="p-modalidad"></dd></div>
+      <div><dt>Tu código</dt><dd id="p-codigo"></dd></div>
+    </dl>
+    <p class="dim" role="status" id="copiado" style="min-height:22px;margin:11px 0 0"></p>
+    <div class="cta" style="margin-top:11px"><a class="btn" id="wa" target="_blank" rel="noopener noreferrer"><span>Enviar comprobante</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a></div>
+  </div>
+</div></main>
+<script type="module" src="inscripcion.js"></script>
+</body>
+</html>

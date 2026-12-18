@@ -10,12 +10,12 @@ const q = new URLSearchParams(location.search);
 // ---------- Fechas (hora de Colombia). ?hoy=2026-12-31 permite revisar cada estado ----------
 const hoy = q.has('hoy') && !isNaN(Date.parse(q.get('hoy') + 'T12:00:00-05:00')) ? new Date(q.get('hoy') + 'T12:00:00-05:00') : new Date();
 const finPreventa = new Date('2026-12-31T00:00:00-05:00'), finCurso = new Date('2027-01-30T15:00:00-05:00');
-let mensaje = 'Hola, quiero apartar mi cupo en IA-abilities, sábado 30 de enero.';
+let mensaje = 'Hola, tengo una pregunta sobre IA-abilities, sábado 30 de enero.';
 if (hoy >= finPreventa) {
   $('#p-pre').classList.remove('act'); $('#p-pre').classList.add('fue'); $('#p-full').classList.add('act');
   $('#p-pre p:last-child').textContent = 'Terminó el 30 de diciembre';
-  const b = document.createElement('b'); b.textContent = '$749.000'; $('[data-precio]').replaceChildren(b, ' por persona.');
-  const c = b.cloneNode(true); $('[data-corto]').replaceChildren(c, 'Sábado 30 de enero');
+  const b = document.createElement('b'); b.textContent = '$749.000 presencial o $674.000 virtual'; $('[data-precio]').replaceChildren(b, ', por persona.');
+  const c = document.createElement('b'); c.textContent = 'Desde $674.000'; $('[data-corto]').replaceChildren(c, 'Sábado 30 de enero');
 }
 if (hoy >= finCurso) {
   mensaje = 'Hola, quiero saber cuándo es la próxima edición de IA-abilities.';
@@ -25,7 +25,10 @@ if (hoy >= finCurso) {
 // ---------- De qué anuncio llega: ?v=naranja o ?v=solo. Solo valores de esta lista ----------
 const ORIGEN = { naranja: ' Vi el anuncio del carro naranja.', solo: ' Vi el anuncio del carro que anda solo.' };
 if (Object.hasOwn(ORIGEN, q.get('v') ?? '')) mensaje += ORIGEN[q.get('v')];
-$$('[data-wa]').forEach((a) => (a.href = 'https://wa.me/573117191394?text=' + encodeURIComponent(mensaje)));
+const wa = 'https://wa.me/573117191394?text=' + encodeURIComponent(mensaje);
+$$('[data-wa]').forEach((a) => (a.href = wa));
+// El botón principal lleva al formulario y conserva el anuncio de origen; pasado el curso, vuelve a WhatsApp
+$$('[data-ins]').forEach((a) => { a.href = hoy >= finCurso ? wa : 'inscripcion/' + (Object.hasOwn(ORIGEN, q.get('v') ?? '') ? '?v=' + q.get('v') : ''); });
 
 // ---------- Carros ----------
 const ease = (k) => 1 - Math.pow(1 - k, 4), suave = (k) => (k < .5 ? 8 * k ** 4 : 1 - Math.pow(-2 * k + 2, 4) / 2);
