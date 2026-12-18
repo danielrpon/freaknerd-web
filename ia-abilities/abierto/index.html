@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="freaknerd">
 <meta property="og:locale" content="es_CO">
 <meta property="og:url" content="https://freaknerd.co/ia-abilities/abierto/">
-<meta property="og:title" content="Ya tienes el carro. Aprende a manejarlo">
+<meta property="og:title" content="Ya tienes la IA. Desarrolla la habilidad de usarla">
 <meta property="og:description" content="IA-abilities: un día para usar la IA en tu trabajo con método. Sábado 30 de enero de 2027, presencial en Medellín o virtual.">
 <meta property="og:image" content="https://freaknerd.co/assets/og-abierto.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,7 @@
   h2 .or { color: var(--fn-naranja-texto); }
   .hero { padding-block: 55px 77px; }
   .hero-in { grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 55px; }
-  .hero h1 { font-size: clamp(42px, 4.9vw, 66px); line-height: 1.1; }
+  .hero h1 { font-size: clamp(42px, 4.2vw, 55px); line-height: 1.12; }
   @media (max-width: 900px) { .hero-in { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
   .cuando { list-style: none; margin: 22px 0 0; padding: 0; }
   .cuando li { padding: 11px 0; border-top: 1px solid var(--fn-filete); display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
@@ -43,16 +43,26 @@
   .precio-linea { margin: 14px 0 0; color: var(--fn-piedra-osc); }
   .precio-linea b { color: var(--fn-pizarra); }
 
-  /* ---------- el garaje: se abre una vez y el carro sale ---------- */
-  .garaje { position: relative; background: var(--fn-piedra); padding: 22px 22px 0; }
-  .gj { position: relative; aspect-ratio: 16 / 10; background: var(--fn-pizarra); overflow: hidden; }
-  .gj::after { content: ""; position: absolute; inset: auto 0 0; height: 5.5%; background: var(--fn-piedra-osc); }
-  .gj .carro { position: absolute; z-index: 1; left: 7%; bottom: 2.5%; width: 86%; }
-  .carro img, .carro canvas { display: block; width: 100%; height: auto; }
-  .carro canvas { position: absolute; inset: 0; opacity: 0; }
-  .carro.vivo canvas { opacity: 1; } .carro.vivo img { opacity: 0; }
-  .puerta { position: absolute; z-index: 2; inset: 0; transform: translateY(-88%); background: repeating-linear-gradient(to bottom, var(--fn-piedra-osc) 0 26px, var(--fn-pizarra) 26px 29px); }
-  .semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -22px; border-top: 1px solid var(--fn-reticula-en-piedra); color: var(--fn-crema); }
+  /* ---------- las cuatro habilidades: la pieza naranja es tu tarea ---------- */
+  .tablero { background: var(--fn-piedra); color: var(--fn-crema); }
+  .celdas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .celdas > div { padding: 22px; }
+  .celdas > div:nth-child(odd) { border-right: 1px solid var(--fn-reticula-en-piedra); }
+  .celdas > div:nth-child(-n+2) { border-bottom: 1px solid var(--fn-reticula-en-piedra); }
+  .celdas b { display: block; margin-top: 15px; font-size: 22px; line-height: 28px; letter-spacing: -0.02em; }
+  .esc { display: block; width: 100%; height: auto; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .celdas .pz, .js .panel .on .pz { animation: cae 420ms var(--fn-ease) calc(300ms + var(--i, 0) * 380ms) backwards; }
+    .js .celdas .pz.barre, .js .panel .on .pz.barre { animation-name: barre; }
+    .js .celdas .pz.encaja, .js .panel .on .pz.encaja { animation-name: encaja; }
+    .js .celdas .pz.luego, .js .panel .on .pz.luego { animation-name: luego; animation-delay: calc(560ms + var(--i, 0) * 380ms); }
+    .js .panel .on .pz { animation-delay: 60ms; } .js .panel .on .pz.luego { animation-delay: 260ms; }
+  }
+  @keyframes cae { from { opacity: 0; transform: translateY(-12px); } }
+  @keyframes barre { from { clip-path: inset(0 100% 0 0); } }
+  @keyframes encaja { from { opacity: 0; transform: translateY(-39px); } }
+  @keyframes luego { from { opacity: 0; transform: translateX(-8px); } }
+  .semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--fn-reticula-en-piedra); color: var(--fn-crema); }
   .semana span { text-align: center; padding: 11px 0; font: 500 16px/22px var(--fn-mono); border-left: 1px solid var(--fn-reticula-en-piedra); }
   .semana span:first-child { border-left: 0; }
   .semana i { display: block; font-style: normal; font-size: 12px; }
@@ -61,27 +71,24 @@
   .semana .hoy i { opacity: 1; }
   .semana .hoy::after { content: ""; position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; background: var(--fn-crema); box-shadow: 0 0 0 2px var(--fn-piedra); z-index: 1; }
 
-  /* ---------- la misma IA, dos conductores ---------- */
-  .vias { margin-top: 44px; border-top: 2px solid var(--fn-pizarra); }
-  .via { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 15px 44px; padding: 28px 0 33px; border-bottom: 1px solid var(--fn-filete); align-items: end; }
-  .via p { margin: 0; }
-  .via .pide { font: 700 20px/30px var(--fn-font); letter-spacing: -0.01em; max-width: 34em; }
-  .via .da { line-height: 30px; color: var(--fn-piedra-osc); }
-  .via--2 .da { color: var(--fn-pizarra); font-weight: 900; }
-  .via canvas { grid-column: 1 / -1; display: block; width: 100%; aspect-ratio: 31 / 4.3; }
-  .vias-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 11px 22px; margin-top: 11px; min-height: 44px; }
-  .otra { font: 700 15px/22px var(--fn-font); color: var(--fn-pizarra); background: none; border: 0; padding: 11px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--fn-naranja); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .otra[hidden] { display: none; }
+  /* ---------- la misma IA, dos formas de pedir ---------- */
+  .pares { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 66px; margin-top: 44px; }
+  .par { display: grid; grid-template-rows: subgrid; grid-row: span 3; border-top: 2px solid var(--fn-pizarra); padding-top: 22px; }
+  .pares .pide { margin: 0 0 22px; font: 700 20px/32px var(--fn-font); letter-spacing: -0.01em; }
+  .pide mark { background: var(--fn-naranja-tinte); color: inherit; padding: 2px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .hoja { background: var(--fn-crema-2); padding: 22px; }
+  .hoja p { margin: 0 0 11px; } .hoja ol { margin: 0; padding-left: 22px; } .hoja li { padding: 4px 0; }
+  .par--2 .hoja { background: var(--fn-naranja-tinte); box-shadow: inset 0 0 0 var(--fn-sel-borde) var(--fn-naranja); }
+  .par .da { margin: 15px 0 22px; color: var(--fn-piedra-osc); } .par--2 .da { color: var(--fn-pizarra); font-weight: 700; }
+  @media (max-width: 760px) { .pares { grid-template-columns: minmax(0, 1fr); gap: 22px; } .par { display: block; } }
   .ilus { margin: 0; color: var(--fn-piedra-osc); font-size: 14px; }
 
-  /* ---------- la caja de cambios ---------- */
-  .caja { display: grid; grid-template-columns: 308px minmax(0, 1fr); gap: 66px; margin-top: 44px; align-items: start; }
-  .reja { position: sticky; top: 132px; width: 308px; height: 352px; background: var(--fn-piedra); }
-  .reja svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .reja text { font: 900 38px var(--fn-font); fill: var(--fn-crema); opacity: .8; transition: opacity var(--fn-dur-hover) ease; }
-  .reja text.on { opacity: 1; }
-  .pomo { position: absolute; left: -33px; top: -33px; width: 66px; height: 66px; background: var(--fn-naranja); display: grid; place-items: center; font: 900 34px/1 var(--fn-font); letter-spacing: -0.05em; color: var(--fn-pizarra); transform: translate(99px, 88px); }
-  .pomo::after { content: ""; position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; background: var(--fn-crema); box-shadow: 0 0 0 2px var(--fn-piedra); }
+  /* ---------- las habilidades, una por una ---------- */
+  .caja { display: grid; grid-template-columns: 352px minmax(0, 1fr); gap: 66px; margin-top: 44px; align-items: start; }
+  .panel { position: sticky; top: 132px; background: var(--fn-piedra); color: var(--fn-crema); padding: 44px 33px 33px; }
+  .panel .esc { display: none; } .panel .esc.on { display: block; }
+  .panel b { display: block; margin-top: 33px; font-size: 30px; line-height: 33px; letter-spacing: -0.03em; }
+  .esc--li { display: none; }
   .marchas { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fn-pizarra); }
   .marchas li { border-bottom: 1px solid var(--fn-filete); }
   .marchas button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 55px minmax(0, 1fr); padding: 22px 22px 22px 0; cursor: pointer; transition: background-color var(--fn-dur-hover) ease, padding-left var(--fn-dur-hover) var(--fn-ease); }
@@ -92,7 +99,7 @@
   .marchas .l { display: block; margin-top: 11px; font-weight: 700; }
   .marchas .l b { color: var(--fn-naranja-texto); }
   @media (min-width: 901px) { .marchas button[aria-pressed="true"] { background: var(--fn-naranja-tinte); padding-left: 22px; } .marchas button[aria-pressed="true"] .l b { color: var(--fn-pizarra); } }
-  @media (max-width: 900px) { .caja { grid-template-columns: 1fr; } .reja { display: none; } .marchas button { cursor: auto; } }
+  @media (max-width: 900px) { .caja { grid-template-columns: 1fr; } .panel { display: none; } .marchas button { cursor: auto; } .esc--li { display: block; width: 100%; max-width: 352px; margin: 0 0 15px; padding: 22px; background: var(--fn-piedra); } }
 
   .oficios { list-style: none; margin: 44px 0 0; padding: 0; border-top: 2px solid var(--fn-pizarra); columns: 2; column-gap: 66px; }
   .oficios li { break-inside: avoid; padding: 15px 0; border-bottom: 1px solid var(--fn-filete); }
@@ -127,13 +134,17 @@
   @media (max-width: 480px) { .datos div { grid-template-columns: 1fr; gap: 2px; } }
   @media (max-width: 374px) { .inv-cta { padding: 16px 11px; } .inv-cta .btn { padding-inline: 14px; gap: 8px; white-space: normal; } .fija .btn { padding-inline: 14px; gap: 8px; } }
 
+  .carrito { display: none; }
+  .con-carro .close .celda { display: none; }
+  .con-carro .carrito { display: block; width: 264px; height: auto; position: absolute; right: 0; top: 0; }
+  @media (max-width: 900px) { .con-carro .carrito { position: static; width: 176px; margin-bottom: 22px; } }
+
   /* ---------- barra fija en celular ---------- */
   .fija { display: none; }
   @media (max-width: 640px) {
     .hero { padding-block: 33px 55px; } .hero-in { gap: 33px; }
     .hero h1 { font-size: clamp(36px, 10.6vw, 46px); }
-    .semana { margin: 0 -11px; } .garaje { padding: 11px 11px 0; }
-    .via { grid-template-columns: 1fr; gap: 4px; } .via canvas { margin-top: 11px; aspect-ratio: 23 / 4.3; }
+    .celdas > div { padding: 15px; } .celdas b { margin-top: 11px; font-size: 18px; line-height: 22px; }
     .fija { display: flex; position: fixed; z-index: 20; inset: auto 0 0; align-items: center; justify-content: space-between; gap: 11px; padding: 11px 16px calc(11px + env(safe-area-inset-bottom)); background: var(--fn-crema); border-top: 2px solid var(--fn-pizarra); transform: translateY(110%); visibility: hidden; transition: transform 240ms var(--fn-ease), visibility 0s 240ms; }
     .fija.ver { transform: none; visibility: visible; transition: transform 240ms var(--fn-ease); }
     .fija p { margin: 0; font-size: 14px; line-height: 20px; } .fija b { display: block; font-size: 16px; }
@@ -161,7 +172,7 @@
   <section class="hero" id="hero" aria-labelledby="t-hero">
     <div class="wrap hero-in">
       <div>
-        <h1 id="t-hero">Ya tienes el carro. Aprende a <span class="sel">manejarlo</span></h1>
+        <h1 id="t-hero">Ya tienes la&nbsp;IA. Desarrolla la&nbsp;<span class="sel">habilidad</span> de usarla</h1>
         <p class="lead"><b>IA-abilities</b> es un día de práctica para usar la IA en tu trabajo con método. Empiezas desde lo básico y no necesitas saber programar.</p>
         <ul class="cuando">
           <li><b>Sábado 30 de enero de 2027</b> <span>7:30 a. m. a 3:00 p. m.</span></li>
@@ -173,11 +184,8 @@
         <p class="precio-linea" data-precio><b>Preventa: $599.000 presencial o $539.000 virtual</b>, hasta el 30 de diciembre. Después, $749.000 presencial o $674.000 virtual.</p>
       </div>
 
-      <div class="garaje" aria-hidden="true">
-        <div class="gj" id="gj">
-          <div class="carro" id="c-hero"><img src="../../assets/carro.webp" width="1100" height="403" alt=""><canvas></canvas></div>
-          <div class="puerta" id="puerta"></div>
-        </div>
+      <div class="tablero" id="tablero" aria-hidden="true">
+        <div class="celdas"><div style="--i:0"><svg class="esc" viewBox="34 0 256 104" aria-hidden="true" focusable="false"><rect x="34" y="2" width="150" height="100" fill="#F4EFE6"/><rect x="48" y="16" width="84" height="7" fill="#2C312E"/><rect x="48" y="28" width="58" height="5" fill="#C9C6BD"/><path d="M156 21l5 5l9 -11" fill="none" stroke="#2C312E" stroke-width="3.5"/><rect x="48" y="46" width="70" height="7" fill="#2C312E"/><rect x="48" y="57" width="44" height="5" fill="#C9C6BD"/><rect x="48" y="76" width="92" height="7" fill="#2C312E"/><rect x="48" y="88" width="50" height="5" fill="#C9C6BD"/><path d="M156 82l5 5l9 -11" fill="none" stroke="#2C312E" stroke-width="3.5"/><g class="pz barre"><rect x="34" y="40" width="150" height="26" fill="#FF4A1C"/><rect x="48" y="46" width="70" height="7" fill="#2C312E"/><rect x="48" y="57" width="44" height="4" fill="#2C312E"/><path d="M157 47l11 11M168 47l-11 11" fill="none" stroke="#2C312E" stroke-width="3.5"/></g></svg><b>Entender</b></div><div style="--i:1"><svg class="esc" viewBox="8 0 256 104" aria-hidden="true" focusable="false"><path d="M8 2H156V74H36L20 90V74H8Z" fill="#F4EFE6"/><rect x="20" y="14" width="10" height="10" fill="#2C312E"/><rect x="38" y="16" width="96" height="6" fill="#2C312E"/><rect x="20" y="52" width="10" height="10" fill="#2C312E"/><rect x="38" y="54" width="84" height="6" fill="#2C312E"/><rect x="38" y="35" width="72" height="6" fill="#2C312E"/><g class="pz cae"><rect x="20" y="33" width="10" height="10" fill="#FF4A1C"/></g><g class="pz luego"><path d="M172 34H248V86H240V102L224 86H172Z" fill="#2C312E"/><rect x="184" y="47" width="50" height="5" fill="#F4EFE6"/><rect x="184" y="58" width="38" height="5" fill="#F4EFE6"/><rect x="184" y="69" width="46" height="5" fill="#F4EFE6"/></g></svg><b>Preguntar</b></div><div style="--i:2"><svg class="esc" viewBox="59 0 256 104" aria-hidden="true" focusable="false"><rect x="60" y="6" width="38" height="30" fill="#F4EFE6"/><rect x="71" y="19" width="16" height="4" fill="#2C312E"/><rect x="142" y="6" width="38" height="30" fill="#F4EFE6"/><rect x="153" y="19" width="16" height="4" fill="#2C312E"/><rect x="60" y="72" width="38" height="30" fill="#F4EFE6"/><rect x="101" y="72" width="38" height="30" fill="#F4EFE6"/><rect x="142" y="72" width="38" height="30" fill="#F4EFE6"/><rect x="60" y="39" width="38" height="30" fill="#F4EFE6"/><rect x="142" y="39" width="38" height="30" fill="#F4EFE6"/><rect x="102" y="40" width="36" height="28" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-dasharray="5 4"/><rect x="71" y="52" width="16" height="4" fill="#2C312E"/><rect x="153" y="52" width="16" height="4" fill="#2C312E"/><rect x="71" y="85" width="16" height="4" fill="#2C312E"/><rect x="112" y="85" width="16" height="4" fill="#2C312E"/><rect x="153" y="85" width="16" height="4" fill="#2C312E"/><g class="pz encaja"><rect x="101" y="39" width="38" height="30" fill="#FF4A1C"/><rect x="112" y="49" width="16" height="4" fill="#2C312E"/><rect x="112" y="57" width="10" height="4" fill="#2C312E"/></g></svg><b>Construir</b></div><div style="--i:3"><svg class="esc" viewBox="8 0 256 104" aria-hidden="true" focusable="false"><path d="M58 51H103" fill="none" stroke="#F4EFE6" stroke-width="3"/><rect x="8" y="30" width="50" height="42" fill="#F4EFE6"/><path d="M18 41H48V61H18ZM18 41L33 53L48 41" fill="none" stroke="#2C312E" stroke-width="3"/><g class="pz cae"><rect x="103" y="30" width="50" height="42" fill="#FF4A1C"/><path d="M119 51.8l6.5 6.5l11.700000000000001 -14.3" fill="none" stroke="#2C312E" stroke-width="4.55"/></g><g class="pz luego"><path d="M153 51H176V23H198M176 51V79H198" fill="none" stroke="#F4EFE6" stroke-width="3"/><rect x="198" y="2" width="50" height="42" fill="#F4EFE6"/><path d="M209 13H237V35H209ZM209 20H237M216 9V16M230 9V16" fill="none" stroke="#2C312E" stroke-width="3"/><rect x="198" y="58" width="50" height="42" fill="#F4EFE6"/><path d="M209 68H237V90H209ZM209 79H237M223 68V90" fill="none" stroke="#2C312E" stroke-width="3"/></g></svg><b>Automatizar</b></div></div>
         <div class="semana"><span><i>L</i>25</span><span><i>M</i>26</span><span><i>M</i>27</span><span><i>J</i>28</span><span><i>V</i>29</span><span class="hoy"><i>S</i>30</span><span><i>D</i>31</span></div>
       </div>
     </div>
@@ -185,35 +193,34 @@
 
   <section aria-labelledby="t-dos">
     <div class="wrap">
-      <h2 id="t-dos">La misma IA. <span class="or">Dos conductores</span></h2>
-      <p class="lead dim">Los dos pagan el mismo plan. Cambia lo que le dicen.</p>
-      <div class="vias" id="vias">
-        <div class="via via--1">
-          <p class="pide">"Prepárame la reunión."</p><p class="da">Recibe una agenda genérica.</p>
-          <canvas aria-hidden="true"></canvas>
+      <h2 id="t-dos">La misma IA. <span class="or">Dos formas de pedir</span></h2>
+      <p class="lead dim">El plan es el mismo. Cambia lo que le dices.</p>
+      <div class="pares">
+        <div class="par">
+          <p class="pide">"Prepárame la reunión."</p>
+          <div class="hoja"><p><b>Agenda de la reunión</b></p><ol><li>Saludo y presentación</li><li>Temas por tratar</li><li>Preguntas y cierre</li></ol></div>
+          <p class="da">Sirve para cualquier reunión. Te toca rehacerla.</p>
         </div>
-        <div class="via via--2">
-          <p class="pide">"Prepárame la reunión. Es con un cliente nuevo. Quiero salir con una fecha. Pregúntame lo que falte."</p><p class="da">Recibe la agenda de esa reunión.</p>
-          <canvas aria-hidden="true"></canvas>
+        <div class="par par--2">
+          <p class="pide">"Prepárame la reunión. <mark>Es con un cliente nuevo.</mark> <mark>Quiero salir con una fecha.</mark> <mark>Pregúntame lo que falte.</mark>"</p>
+          <div class="hoja"><p><b>Antes de empezar:</b> ¿quién decide de parte del cliente?</p><ol><li>Qué necesita resolver el cliente</li><li>Cómo lo haríamos y en cuánto tiempo</li><li>Acordar la fecha de inicio</li></ol></div>
+          <p class="da">Sirve para esta reunión. Le diste contexto, una meta y permiso para preguntar.</p>
         </div>
       </div>
-      <div class="vias-pie"><p class="ilus">Ejemplo ilustrativo.</p><button class="otra" id="otra" type="button" hidden>Repetir la carrera</button></div>
+      <p class="ilus">Ejemplo ilustrativo.</p>
     </div>
   </section>
 
   <section id="niveles" aria-labelledby="t-niv">
     <div class="wrap">
-      <h2 id="t-niv">Cuatro cambios, y en cada uno <span class="or">te llevas algo hecho</span></h2>
+      <h2 id="t-niv">Cuatro habilidades, y en cada una <span class="or">te llevas algo hecho</span></h2>
       <div class="caja">
-        <div class="reja" id="reja" aria-hidden="true">
-          <svg viewBox="0 0 308 352"><path d="M99 88V264M209 88V264M99 176H209" stroke="#2C312E" stroke-width="33" stroke-linecap="square" fill="none"/><text x="33" y="101" class="on">1</text><text x="33" y="277">2</text><text x="251" y="101">3</text><text x="251" y="277">4</text></svg>
-          <span class="pomo" id="pomo">fn</span>
-        </div>
+        <div class="panel" id="panel" aria-hidden="true"><svg class="esc on" viewBox="34 0 256 104" aria-hidden="true" focusable="false"><rect x="34" y="2" width="150" height="100" fill="#F4EFE6"/><rect x="48" y="16" width="84" height="7" fill="#2C312E"/><rect x="48" y="28" width="58" height="5" fill="#C9C6BD"/><path d="M156 21l5 5l9 -11" fill="none" stroke="#2C312E" stroke-width="3.5"/><rect x="48" y="46" width="70" height="7" fill="#2C312E"/><rect x="48" y="57" width="44" height="5" fill="#C9C6BD"/><rect x="48" y="76" width="92" height="7" fill="#2C312E"/><rect x="48" y="88" width="50" height="5" fill="#C9C6BD"/><path d="M156 82l5 5l9 -11" fill="none" stroke="#2C312E" stroke-width="3.5"/><g class="pz barre"><rect x="34" y="40" width="150" height="26" fill="#FF4A1C"/><rect x="48" y="46" width="70" height="7" fill="#2C312E"/><rect x="48" y="57" width="44" height="4" fill="#2C312E"/><path d="M157 47l11 11M168 47l-11 11" fill="none" stroke="#2C312E" stroke-width="3.5"/></g></svg><svg class="esc" viewBox="8 0 256 104" aria-hidden="true" focusable="false"><path d="M8 2H156V74H36L20 90V74H8Z" fill="#F4EFE6"/><rect x="20" y="14" width="10" height="10" fill="#2C312E"/><rect x="38" y="16" width="96" height="6" fill="#2C312E"/><rect x="20" y="52" width="10" height="10" fill="#2C312E"/><rect x="38" y="54" width="84" height="6" fill="#2C312E"/><rect x="38" y="35" width="72" height="6" fill="#2C312E"/><g class="pz cae"><rect x="20" y="33" width="10" height="10" fill="#FF4A1C"/></g><g class="pz luego"><path d="M172 34H248V86H240V102L224 86H172Z" fill="#2C312E"/><rect x="184" y="47" width="50" height="5" fill="#F4EFE6"/><rect x="184" y="58" width="38" height="5" fill="#F4EFE6"/><rect x="184" y="69" width="46" height="5" fill="#F4EFE6"/></g></svg><svg class="esc" viewBox="59 0 256 104" aria-hidden="true" focusable="false"><rect x="60" y="6" width="38" height="30" fill="#F4EFE6"/><rect x="71" y="19" width="16" height="4" fill="#2C312E"/><rect x="142" y="6" width="38" height="30" fill="#F4EFE6"/><rect x="153" y="19" width="16" height="4" fill="#2C312E"/><rect x="60" y="72" width="38" height="30" fill="#F4EFE6"/><rect x="101" y="72" width="38" height="30" fill="#F4EFE6"/><rect x="142" y="72" width="38" height="30" fill="#F4EFE6"/><rect x="60" y="39" width="38" height="30" fill="#F4EFE6"/><rect x="142" y="39" width="38" height="30" fill="#F4EFE6"/><rect x="102" y="40" width="36" height="28" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-dasharray="5 4"/><rect x="71" y="52" width="16" height="4" fill="#2C312E"/><rect x="153" y="52" width="16" height="4" fill="#2C312E"/><rect x="71" y="85" width="16" height="4" fill="#2C312E"/><rect x="112" y="85" width="16" height="4" fill="#2C312E"/><rect x="153" y="85" width="16" height="4" fill="#2C312E"/><g class="pz encaja"><rect x="101" y="39" width="38" height="30" fill="#FF4A1C"/><rect x="112" y="49" width="16" height="4" fill="#2C312E"/><rect x="112" y="57" width="10" height="4" fill="#2C312E"/></g></svg><svg class="esc" viewBox="8 0 256 104" aria-hidden="true" focusable="false"><path d="M58 51H103" fill="none" stroke="#F4EFE6" stroke-width="3"/><rect x="8" y="30" width="50" height="42" fill="#F4EFE6"/><path d="M18 41H48V61H18ZM18 41L33 53L48 41" fill="none" stroke="#2C312E" stroke-width="3"/><g class="pz cae"><rect x="103" y="30" width="50" height="42" fill="#FF4A1C"/><path d="M119 51.8l6.5 6.5l11.700000000000001 -14.3" fill="none" stroke="#2C312E" stroke-width="4.55"/></g><g class="pz luego"><path d="M153 51H176V23H198M176 51V79H198" fill="none" stroke="#F4EFE6" stroke-width="3"/><rect x="198" y="2" width="50" height="42" fill="#F4EFE6"/><path d="M209 13H237V35H209ZM209 20H237M216 9V16M230 9V16" fill="none" stroke="#2C312E" stroke-width="3"/><rect x="198" y="58" width="50" height="42" fill="#F4EFE6"/><path d="M209 68H237V90H209ZM209 79H237M223 68V90" fill="none" stroke="#2C312E" stroke-width="3"/></g></svg><b id="panel-n">Entender</b></div>
         <ol class="marchas" id="marchas">
-          <li><button type="button" aria-pressed="true"><span class="n">1</span><span><span class="t">Entender</span><span class="q">Qué puede y qué no puede hacer la IA, por qué inventa y qué datos puedes usar. Después, planear antes de pedir.</span><span class="l"><b>Te llevas</b> tres pedidos listos para tu trabajo.</span></span></button></li>
-          <li><button type="button" aria-pressed="false"><span class="n">2</span><span><span class="t">Preguntar</span><span class="q">Darle contexto, ponerle límites y revisar lo que entrega, a partir de un archivo.</span><span class="l"><b>Te llevas</b> un análisis hecho y verificado por ti.</span></span></button></li>
-          <li><button type="button" aria-pressed="false"><span class="n">3</span><span><span class="t">Construir</span><span class="q">Lo que repites cada semana se convierte en un asistente que ya conoce tus instrucciones.</span><span class="l"><b>Te llevas</b> un asistente propio, ya probado.</span></span></button></li>
-          <li><button type="button" aria-pressed="false"><span class="n">4</span><span><span class="t">Automatizar</span><span class="q">Ves en vivo cómo la IA se conecta con otras aplicaciones y escoges por dónde empezar.</span><span class="l"><b>Te llevas</b> un plan con fecha para automatizar tu primer proceso.</span></span></button></li>
+          <li><button type="button" aria-pressed="true"><span class="n">1</span><span><svg class="esc esc--li" viewBox="34 0 256 104" aria-hidden="true" focusable="false"><rect x="34" y="2" width="150" height="100" fill="#F4EFE6"/><rect x="48" y="16" width="84" height="7" fill="#2C312E"/><rect x="48" y="28" width="58" height="5" fill="#C9C6BD"/><path d="M156 21l5 5l9 -11" fill="none" stroke="#2C312E" stroke-width="3.5"/><rect x="48" y="46" width="70" height="7" fill="#2C312E"/><rect x="48" y="57" width="44" height="5" fill="#C9C6BD"/><rect x="48" y="76" width="92" height="7" fill="#2C312E"/><rect x="48" y="88" width="50" height="5" fill="#C9C6BD"/><path d="M156 82l5 5l9 -11" fill="none" stroke="#2C312E" stroke-width="3.5"/><g class="pz barre"><rect x="34" y="40" width="150" height="26" fill="#FF4A1C"/><rect x="48" y="46" width="70" height="7" fill="#2C312E"/><rect x="48" y="57" width="44" height="4" fill="#2C312E"/><path d="M157 47l11 11M168 47l-11 11" fill="none" stroke="#2C312E" stroke-width="3.5"/></g></svg><span class="t">Entender</span><span class="q">Qué puede y qué no puede hacer la IA, por qué inventa y qué datos puedes usar. Después, planear antes de pedir.</span><span class="l"><b>Te llevas</b> tres pedidos listos para tu trabajo.</span></span></button></li>
+          <li><button type="button" aria-pressed="false"><span class="n">2</span><span><svg class="esc esc--li" viewBox="8 0 256 104" aria-hidden="true" focusable="false"><path d="M8 2H156V74H36L20 90V74H8Z" fill="#F4EFE6"/><rect x="20" y="14" width="10" height="10" fill="#2C312E"/><rect x="38" y="16" width="96" height="6" fill="#2C312E"/><rect x="20" y="52" width="10" height="10" fill="#2C312E"/><rect x="38" y="54" width="84" height="6" fill="#2C312E"/><rect x="38" y="35" width="72" height="6" fill="#2C312E"/><g class="pz cae"><rect x="20" y="33" width="10" height="10" fill="#FF4A1C"/></g><g class="pz luego"><path d="M172 34H248V86H240V102L224 86H172Z" fill="#2C312E"/><rect x="184" y="47" width="50" height="5" fill="#F4EFE6"/><rect x="184" y="58" width="38" height="5" fill="#F4EFE6"/><rect x="184" y="69" width="46" height="5" fill="#F4EFE6"/></g></svg><span class="t">Preguntar</span><span class="q">Darle contexto, ponerle límites y revisar lo que entrega, a partir de un archivo.</span><span class="l"><b>Te llevas</b> un análisis hecho y verificado por ti.</span></span></button></li>
+          <li><button type="button" aria-pressed="false"><span class="n">3</span><span><svg class="esc esc--li" viewBox="59 0 256 104" aria-hidden="true" focusable="false"><rect x="60" y="6" width="38" height="30" fill="#F4EFE6"/><rect x="71" y="19" width="16" height="4" fill="#2C312E"/><rect x="142" y="6" width="38" height="30" fill="#F4EFE6"/><rect x="153" y="19" width="16" height="4" fill="#2C312E"/><rect x="60" y="72" width="38" height="30" fill="#F4EFE6"/><rect x="101" y="72" width="38" height="30" fill="#F4EFE6"/><rect x="142" y="72" width="38" height="30" fill="#F4EFE6"/><rect x="60" y="39" width="38" height="30" fill="#F4EFE6"/><rect x="142" y="39" width="38" height="30" fill="#F4EFE6"/><rect x="102" y="40" width="36" height="28" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-dasharray="5 4"/><rect x="71" y="52" width="16" height="4" fill="#2C312E"/><rect x="153" y="52" width="16" height="4" fill="#2C312E"/><rect x="71" y="85" width="16" height="4" fill="#2C312E"/><rect x="112" y="85" width="16" height="4" fill="#2C312E"/><rect x="153" y="85" width="16" height="4" fill="#2C312E"/><g class="pz encaja"><rect x="101" y="39" width="38" height="30" fill="#FF4A1C"/><rect x="112" y="49" width="16" height="4" fill="#2C312E"/><rect x="112" y="57" width="10" height="4" fill="#2C312E"/></g></svg><span class="t">Construir</span><span class="q">Lo que repites cada semana se convierte en un asistente que ya conoce tus instrucciones.</span><span class="l"><b>Te llevas</b> un asistente propio, ya probado.</span></span></button></li>
+          <li><button type="button" aria-pressed="false"><span class="n">4</span><span><svg class="esc esc--li" viewBox="8 0 256 104" aria-hidden="true" focusable="false"><path d="M58 51H103" fill="none" stroke="#F4EFE6" stroke-width="3"/><rect x="8" y="30" width="50" height="42" fill="#F4EFE6"/><path d="M18 41H48V61H18ZM18 41L33 53L48 41" fill="none" stroke="#2C312E" stroke-width="3"/><g class="pz cae"><rect x="103" y="30" width="50" height="42" fill="#FF4A1C"/><path d="M119 51.8l6.5 6.5l11.700000000000001 -14.3" fill="none" stroke="#2C312E" stroke-width="4.55"/></g><g class="pz luego"><path d="M153 51H176V23H198M176 51V79H198" fill="none" stroke="#F4EFE6" stroke-width="3"/><rect x="198" y="2" width="50" height="42" fill="#F4EFE6"/><path d="M209 13H237V35H209ZM209 20H237M216 9V16M230 9V16" fill="none" stroke="#2C312E" stroke-width="3"/><rect x="198" y="58" width="50" height="42" fill="#F4EFE6"/><path d="M209 68H237V90H209ZM209 79H237M223 68V90" fill="none" stroke="#2C312E" stroke-width="3"/></g></svg><span class="t">Automatizar</span><span class="q">Ves en vivo cómo la IA se conecta con otras aplicaciones y escoges por dónde empezar.</span><span class="l"><b>Te llevas</b> un plan con fecha para automatizar tu primer proceso.</span></span></button></li>
         </ol>
       </div>
     </div>
@@ -234,7 +241,7 @@
 
   <section aria-labelledby="t-guias">
     <div class="wrap">
-      <h2 id="t-guias">Los <span class="or">pilotos</span></h2>
+      <h2 id="t-guias">Con quién <span class="or">aprendes</span></h2>
       <div class="guias">
         <div class="guia-p"><img src="../../assets/p-daniel.jpg?v=2026-09-27" alt="Daniel Restrepo" width="132" height="132" loading="lazy"><div><h3>Daniel Restrepo</h3><p>Magíster en Administración y especialista en Analítica de Datos. Fue gerente general de una compañía de fragancias y hoy ayuda a empresas a ordenar su operación con datos e IA.</p></div></div>
         <div class="guia-p"><img src="../../assets/p-juan.jpg?v=2" alt="Juan Gonzalo Tamayo" width="132" height="132" loading="lazy"><div><h3>Juan Gonzalo Tamayo</h3><p>Ingeniero publicitario con máster en IA y más de 25 años en mercadeo, marca y comunicación, en empresas como Sura, Avon y Natura. Líder en transformación digital en consumo masivo.</p></div></div>
@@ -244,7 +251,7 @@
 
   <section id="dia" aria-labelledby="t-dia">
     <div class="wrap">
-      <h2 id="t-dia">Un sábado, <span class="or">con las manos en el timón</span></h2>
+      <h2 id="t-dia">Un sábado <span class="or">para aprender haciendo</span></h2>
       <div class="dia">
         <dl class="datos">
           <div><dt>Fecha</dt><dd>Sábado 30 de enero de 2027</dd></div>
@@ -266,7 +273,7 @@
     <div class="wrap">
       <h2 id="t-faq">Antes de apartar tu cupo</h2>
       <div class="faq">
-        <details><summary>¿Y si apenas empiezo con la IA? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Es para ti. Empezamos desde cero y avanzamos un cambio a la vez. No necesitas saber programar.</p></details>
+        <details><summary>¿Y si apenas empiezo con la IA? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Es para ti. Empezamos desde cero y avanzamos una habilidad a la vez. No necesitas saber programar.</p></details>
         <details><summary>¿Sirve si uso ChatGPT, Gemini o Copilot? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Sí. Pedir bien, dar contexto y verificar funciona igual en cualquiera. Los ejercicios del día los hacemos en Claude, para avanzar todos al mismo ritmo.</p></details>
         <details><summary>¿Tengo que pagar Claude? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Lo recomendamos solo para ese mes. El plan gratis tiene un tope de uso que se puede agotar durante la jornada; Claude Pro cuesta US$20 y lo puedes cancelar después.</p></details>
         <details><summary>¿Cómo funciona la modalidad virtual? <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></summary><p>Te conectas en vivo a la misma sesión y haces los mismos ejercicios. También recibes memorias, certificado y 6 meses de acceso a la grabación. Cuesta $539.000 en preventa, hasta el 30 de diciembre de 2026, y $674.000 después.</p></details>
@@ -279,7 +286,8 @@
   <section class="close" id="cierre" aria-labelledby="t-close">
     <div class="wrap">
       <span class="celda" aria-hidden="true"></span>
-      <h2 id="t-close">Sácalo del garaje el 30 de enero</h2>
+      <img class="carrito" src="../../assets/carro.webp" width="1100" height="403" alt="" loading="lazy">
+      <h2 id="t-close">Empieza el 30 de enero</h2>
       <p class="lead">Llena el formulario, haz la transferencia y reserva tu cupo. Si tienes dudas, escríbenos por WhatsApp.</p>
       <div class="cta">
         <a class="btn btn--inv btn--g" data-ins href="inscripcion/"><span data-cta>Inscríbete y reserva tu cupo</span> <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>

@@ -1,10 +1,7 @@
-// IA-abilities abierto: precio por fecha, origen del anuncio, garaje, pistas y caja de cambios.
+// IA-abilities abierto: precio por fecha, origen del anuncio y habilidades.
 // Sin JavaScript la página se lee completa; aquí solo se pone al día y se mueve.
-import { ASPECT, paintCar } from '../../assets/carro3d.js';
-import { carrera } from './carrera.js';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const q = new URLSearchParams(location.search);
 
 // ---------- Fechas (hora de Colombia). ?hoy=2026-12-31 permite revisar cada estado ----------
@@ -30,41 +27,17 @@ $$('[data-wa]').forEach((a) => (a.href = wa));
 // El botón principal lleva al formulario y conserva el anuncio de origen; pasado el curso, vuelve a WhatsApp
 $$('[data-ins]').forEach((a) => { a.href = hoy >= finCurso ? wa : 'inscripcion/' + (Object.hasOwn(ORIGEN, q.get('v') ?? '') ? '?v=' + q.get('v') : ''); });
 
-// ---------- Carros ----------
-const ease = (k) => 1 - Math.pow(1 - k, 4), suave = (k) => (k < .5 ? 8 * k ** 4 : 1 - Math.pow(-2 * k + 2, 4) / 2);
-function prepara(c) {
-  const cv = $('canvas', c), w = Math.round(c.clientWidth * Math.min(2, devicePixelRatio || 1));
-  cv.width = w; cv.height = Math.round(w / ASPECT); paintCar(cv, 0); c.classList.add('vivo');
-  return (px) => paintCar(cv, -px / (c.clientWidth * .07));   // el giro sale de lo que avanza
-}
-function anima(ms, paso) { const t0 = performance.now(); (function f(t) { const k = Math.min(1, Math.max(0, (t - t0) / ms)); paso(k); if (k < 1) requestAnimationFrame(f); })(t0); }
+// Opción B de la propuesta: ?carro=1 muestra el carro pequeño en el cierre
+if (q.get('carro') === '1') document.documentElement.classList.add('con-carro');
 
-const hero = $('#c-hero'), puerta = $('#puerta'), rueda = prepara(hero);
-if (!quieto) {
-  const ancho = hero.clientWidth;
-  const pon = (k) => { puerta.style.transform = `translateY(${-88 * suave(Math.min(1, k / .55))}%)`; const x = -ancho * .16 * (1 - ease(Math.max(0, (k - .3) / .7))); hero.style.transform = `translateX(${x}px)`; rueda(x); };
-  pon(0); setTimeout(() => anima(1500, pon), 250);
+// ---------- Habilidades: el panel muestra la escena de la que miras ----------
+const escenas = $$('#panel .esc'), bts = $$('#marchas button');
+function muestra(i) {
+  if (bts[i].getAttribute('aria-pressed') === 'true') return;
+  bts.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); escenas.forEach((x, k) => x.classList.toggle('on', k === i));
+  $('#panel-n').textContent = $('.t', bts[i]).textContent;
 }
-
-// ---------- La misma pista, dos conductores ----------
-const pistas = carrera($('#vias'), $('#otra'), quieto);
-let r, ancho0 = innerWidth;
-addEventListener('resize', () => { if (innerWidth === ancho0) return; ancho0 = innerWidth; clearTimeout(r); r = setTimeout(() => { prepara(hero); pistas.ajusta(); }, 150); });
-
-// ---------- Caja de cambios ----------
-const POS = [[99, 88], [99, 264], [209, 88], [209, 264]], N = 176, pomo = $('#pomo'), bts = $$('#marchas button'), nums = $$('#reja text');
-let cur = 0, an = null;
-const tr = ([x, y]) => `translate(${x}px, ${y}px)`;
-function mete(i) {
-  if (i === cur) return;
-  const a = POS[cur], b = POS[i], desde = getComputedStyle(pomo).transform, quieta = !an || an.playState === 'finished';
-  bts.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); nums.forEach((x, k) => x.classList.toggle('on', k === i));
-  const via = a[0] === b[0] ? [tr(a), tr(b)] : [tr(a), tr([a[0], N]), tr([b[0], N]), tr(b)];
-  if (!quieta) via.splice(0, via.length, desde, tr(b));   // si interrumpen, sale desde donde va
-  pomo.style.transform = tr(b); cur = i; an?.cancel();
-  if (!quieto) an = pomo.animate(via.map((t) => ({ transform: t })), { duration: 280, easing: 'cubic-bezier(.77,0,.175,1)' });
-}
-bts.forEach((b, i) => { b.addEventListener('click', () => mete(i)); b.addEventListener('focus', () => mete(i)); if (matchMedia('(hover: hover) and (pointer: fine)').matches) b.addEventListener('pointerenter', () => mete(i)); });
+bts.forEach((b, i) => { b.addEventListener('click', () => muestra(i)); b.addEventListener('focus', () => muestra(i)); if (matchMedia('(hover: hover) and (pointer: fine)').matches) b.addEventListener('pointerenter', () => muestra(i)); });
 
 // ---------- Barra fija en celular: aparece al pasar el botón del inicio y se quita en el cierre ----------
 const fija = $('#fija');
