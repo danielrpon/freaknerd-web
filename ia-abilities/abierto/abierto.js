@@ -27,8 +27,6 @@ $$('[data-wa]').forEach((a) => (a.href = wa));
 // El botón principal lleva al formulario y conserva el anuncio de origen; pasado el curso, vuelve a WhatsApp
 $$('[data-ins]').forEach((a) => { a.href = hoy >= finCurso ? wa : 'inscripcion/' + (Object.hasOwn(ORIGEN, q.get('v') ?? '') ? '?v=' + q.get('v') : ''); });
 
-// Opción B de la propuesta: ?carro=1 muestra el carro pequeño en el cierre
-if (q.get('carro') === '1') document.documentElement.classList.add('con-carro');
 
 // ---------- Habilidades: el panel muestra la escena de la que miras ----------
 const escenas = $$('#panel .esc'), bts = $$('#marchas button');
