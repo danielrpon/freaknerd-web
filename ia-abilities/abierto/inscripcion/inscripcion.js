@@ -44,7 +44,7 @@ f.addEventListener('submit', async (e) => {
   if (malos.length) { campos(malos[0])[0].focus(); return; }
   const b = $('#enviar'), t = b.firstElementChild, antes = t.textContent;
   ocupado = true; b.disabled = true; t.textContent = 'Enviando…';
-  const d = Object.fromEntries(new FormData(f)); d.datos = f.datos.checked; d.imagen = f.imagen.checked; d.v = q.get('v') || '';
+  const d = Object.fromEntries(new FormData(f)); d.datos = f.datos.checked; d.v = q.get('v') || '';
   try {
     // text/plain evita la consulta previa (CORS) que Apps Script no responde
     const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), signal: AbortSignal.timeout(30000) });
