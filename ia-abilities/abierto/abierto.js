@@ -19,8 +19,8 @@ if (hoy >= finCurso) {
   $$('[data-cta]').forEach((e) => (e.textContent = 'Pregunta por la próxima edición'));
   $('[data-precio]').textContent = 'La edición del 30 de enero ya pasó.'; $('#fija').hidden = true; $('#fija').style.display = 'none';
 }
-// ---------- De qué anuncio llega: ?v=naranja o ?v=solo. Solo valores de esta lista ----------
-const ORIGEN = { naranja: ' Vi el anuncio del carro naranja.', solo: ' Vi el anuncio del carro que anda solo.' };
+// ---------- De qué anuncio llega: ?v=usas, ?v=habilidad, ?v=naranja o ?v=solo. Solo valores de esta lista ----------
+const ORIGEN = { naranja: ' Vi el anuncio del carro naranja.', solo: ' Vi el anuncio del carro que anda solo.', usas: ' Vi el anuncio "¿Y la usas?".', habilidad: ' Vi el anuncio "¿Y la habilidad?".' };
 if (Object.hasOwn(ORIGEN, q.get('v') ?? '')) mensaje += ORIGEN[q.get('v')];
 const wa = 'https://wa.me/573117191394?text=' + encodeURIComponent(mensaje);
 $$('[data-wa]').forEach((a) => (a.href = wa));
