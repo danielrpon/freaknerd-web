@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>¿Cómo compras perfume? · freaknerd</title>
+<meta name="description" content="Encuesta de Freaknerd sobre cómo se compra perfume en América. Al final ves tu perfil de perfume.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="encuesta.css">
+</head>
+<body>
+<header class="barra">
+  <button class="atras" id="atras" type="button" hidden><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M14 0H8.8L0 9L8.8 18H14L5.2 9Z"/></svg><span>Atrás</span></button>
+  <a class="wm" href="/" aria-label="freaknerd, inicio">freaknerd<i></i></a>
+  <div class="avance" id="avance" role="progressbar" aria-label="Avance de la encuesta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+</header>
+<p class="prueba" id="prueba" hidden>Modo de prueba: las respuestas se quedan en este navegador.</p>
+<main id="app" tabindex="-1"></main>
+<noscript><p class="prueba">Para responder la encuesta, activa JavaScript en tu navegador.</p></noscript>
+<script>
+/* Si un archivo no baja (mala señal), se avisa y se puede reintentar. Nunca queda en blanco ni entra en modo de prueba por error. */
+function sinCarga(){var l=((location.search.match(/[?&]l=(es|en|pt)/)||[])[1]||navigator.language||"es").slice(0,2),
+t={en:["The survey did not load","Check your connection and try again.","Try again"],pt:["A pesquisa não carregou","Verifique sua conexão e tente de novo.","Tentar de novo"]}[l]||["La encuesta no cargó","Revisa tu conexión y vuelve a intentarlo.","Intentar de nuevo"],
+m=document.getElementById("app");if(m.dataset.falla)return;m.dataset.falla=1;m.innerHTML="<h2></h2><p></p><button class='btn' type='button'></button>";
+for(var i=0;i<3;i++)m.children[i].textContent=t[i];m.children[2].onclick=function(){location.reload()}}
+</script>
+<script src="config.js" onerror="sinCarga()"></script>
+<script src="idiomas.js" onerror="sinCarga()"></script>
+<script src="encuesta.js" onerror="sinCarga()"></script>
+</body>
+</html>
