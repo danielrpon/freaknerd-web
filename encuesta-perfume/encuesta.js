@@ -75,7 +75,7 @@ function pasos() {
     { tipo:"veces", id:"veces", t:"¿Cuántas veces compraste en esos 12 meses?" },
     !co && { tipo:"texto", id:"ciudad", t:"¿En qué ciudad vives?" },
     co && una("ciudad", "¿En qué ciudad vives?", li(["Bogotá","Medellín y área metropolitana","Cali","Barranquilla","Cartagena","Bucaramanga","Otra"])),
-    ["US","CA"].includes(r.pais) && una("origen_latino", "¿Tú o tu familia vienen de América Latina?", [["nacio","Sí, nací allá"],["familia","Sí, mi familia viene de allá"],["no","No"],["nr","Prefiero no decirlo"]]),
+    ["US","CA"].includes(r.pais) && una("origen_latino", "¿Tú o tu familia vienen de América Latina?", [["nacio","Sí, nací allá"],["familia","Sí, mi familia viene de allá"],["no","No"],["nr","Prefiero no decirlo"]], { ayuda:"Es opcional: puede revelar tu origen étnico. Lo usamos solo para entender cómo compran las comunidades latinas." }),
     una("genero", "¿Con qué género te identificas?", li(["Mujer","Hombre","Otro","Prefiero no decirlo"])),
     una("para_quien", "Piensa en tu última compra de perfume. ¿Para quién era?", [["mi","Para mí"],["pareja","Para mi pareja"],["familia","Para alguien de mi familia"],["amigo","Para un amigo o amiga"],["otro","Para otra persona"]]),
     una("ocasion", "¿Para qué momento era?", [["diario","Para usar a diario"],["trabajo","Para el trabajo o el estudio"],["especial","Para salir o una ocasión especial"],["fecha","Para regalar en una fecha"],["gusto","Sin ocasión, por gusto"]].filter(x => regalo(r) || x[0] !== "fecha")),
