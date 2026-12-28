@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delegar en la IA es entregar poder: cómo decidir qué puede hacer sola · freaknerd</title>
+<meta name="description" content="Delegar una tarea en la IA es entregarle poder. Cómo decidir qué hace sola y qué necesita a una persona, y qué riesgo trae la inyección de instrucciones.">
+<link rel="canonical" href="https://freaknerd.co/blog/delegar-en-la-ia-es-entregar-poder/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="freaknerd">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://freaknerd.co/blog/delegar-en-la-ia-es-entregar-poder/">
+<meta property="og:title" content="Delegar en la IA es entregar poder: cómo decidir qué puede hacer sola · freaknerd">
+<meta property="og:description" content="Delegar una tarea en la IA es entregarle poder. Cómo decidir qué hace sola y qué necesita a una persona, y qué riesgo trae la inyección de instrucciones.">
+<meta property="og:image" content="https://freaknerd.co/blog/delegar-en-la-ia-es-entregar-poder/portada.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="alternate" type="application/rss+xml" title="freaknerd" href="/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Delegar en la IA es entregar poder: cómo decidir qué puede hacer sola",
+  "description": "Delegar una tarea en la IA es entregarle poder. Cómo decidir qué hace sola y qué necesita a una persona, y qué riesgo trae la inyección de instrucciones.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-21",
+  "author": {
+    "@type": "Person",
+    "name": "Daniel Restrepo"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "freaknerd",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://freaknerd.co/assets/icon-512.png"
+    }
+  },
+  "mainEntityOfPage": "https://freaknerd.co/blog/delegar-en-la-ia-es-entregar-poder/",
+  "image": "https://freaknerd.co/blog/delegar-en-la-ia-es-entregar-poder/portada.jpg",
+  "inLanguage": "es-CO"
+}
+</script>
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<div class="topbar-wrap">
+  <header class="topbar">
+    <a class="wm" href="/" aria-label="freaknerd, inicio">freaknerd<i></i></a>
+    <nav><a class="nav" href="/blog/">Blog</a><a class="nav nav--cta" href="/#contacto">Contacto</a></nav>
+  </header>
+</div>
+
+<main class="post">
+  <header class="post-head">
+    <div class="wrap">
+      <p class="kicker">Datos e IA · 28 de diciembre de 2026</p>
+      <h1>Delegar en la IA es entregar poder: cómo decidir qué puede hacer sola</h1>
+      <p class="lead dim">Delegar una tarea en la IA es entregarle poder. Cómo decidir qué hace sola y qué necesita a una persona, y qué riesgo trae la inyección de instrucciones.</p>
+      <p class="meta">Daniel Restrepo · 5 min de lectura</p>
+    </div>
+  </header>
+
+    <div class="post-visual">
+    <div class="wrap">
+      <img class="visual" src="/blog/delegar-en-la-ia-es-entregar-poder/portada.jpg" alt=""
+           width="2400" height="1260" loading="lazy">
+    </div>
+  </div>
+
+  <div class="post-body">
+    <div class="wrap">
+      <p>A un empleado nuevo no se le entrega la chequera el primer día. Primero se mira qué hace, cómo decide y a quién le consulta. Con la inteligencia artificial pasa algo parecido, y en diciembre dos lecturas lo pusieron claro: una nota de La República sobre un nuevo tipo de ataque y una investigación del MIT sobre cómo repartir las decisiones entre personas y máquinas.</p>
+      <p>Este texto junta las dos y termina con una lista para revisar las tareas que ya le entregaste a la IA, o que piensas entregarle en 2027.</p>
+      <h2 id="tabla-de-contenido">Tabla de contenido</h2>
+      <ul><li><a href="#que-es-la-inyeccion-de-instrucciones">¿Qué es la inyección de instrucciones?</a></li><li><a href="#por-que-el-riesgo-crece-cuando-la-ia-actua">¿Por qué el riesgo crece cuando la IA actúa?</a></li><li><a href="#como-decidir-que-puede-hacer-sola-la-ia">¿Cómo decidir qué puede hacer sola la IA?</a></li><li><a href="#que-revisar-antes-de-enero">Qué revisar antes de enero</a></li></ul>
+      <h2 id="que-es-la-inyeccion-de-instrucciones">¿Qué es la inyección de instrucciones?</h2>
+      <blockquote><p><strong>Respuesta rápida:</strong> es un ataque que usa texto común y corriente para cambiar lo que hace un sistema de IA. No hace falta escribir código: basta con esconder una orden en algo que la IA va a leer.</p></blockquote>
+      <p>La República lo explicó el 19 de diciembre de 2026, en una nota de Diego Ospina Henao, a partir de un caso reciente en Colombia: una instrucción oculta en la respuesta a una tutela por una pensión, que puso en discusión el uso de la IA en la justicia.</p>
+      <p>Rafael Alberto Méndez Romero, profesor de la Escuela de Ciencias e Ingeniería de la Universidad del Rosario, distingue dos formas:</p>
+      <ul><li><strong>Directa:</strong> alguien le escribe a la IA con la intención de alterar su comportamiento.</li><li><strong>Indirecta:</strong> la orden viene escondida en un correo, un documento, una imagen o una página web que la IA procesa. Esta es la más preocupante, dice, porque una persona que usa la herramienta de buena fe puede desatar el ataque sin darse cuenta.</li></ul>
+      <p>El ejemplo de la nota es de cualquier empresa: si la IA ayuda a gestionar proveedores, una instrucción metida en una factura podría llevarla a cambiar información o, según los permisos que tenga, a autorizar una operación que no debía.</p>
+      <h2 id="por-que-el-riesgo-crece-cuando-la-ia-actua">¿Por qué el riesgo crece cuando la IA actúa?</h2>
+      <blockquote><p><strong>Respuesta rápida:</strong> porque una respuesta equivocada se corrige, pero una acción equivocada puede ser difícil de reversar.</p></blockquote>
+      <p>Esa es la idea central del profesor Méndez Romero en la nota. Mientras la IA solo redacta o resume, el error se queda en la pantalla y alguien lo ve. Cuando la IA puede enviar, pagar, aprobar o cambiar datos, el error sale de la pantalla y tiene consecuencias económicas, jurídicas y de reputación.</p>
+      <p>Su conclusión, en palabras nuestras: delegar funciones en la IA también es asignarle poder, y ese poder necesita controles del tamaño del riesgo. También señala que la propia IA puede ayudar a vigilar: detectar instrucciones sospechosas, alertar sobre comportamientos raros y simular ataques para encontrar huecos antes que los atacantes.</p>
+      <h2 id="como-decidir-que-puede-hacer-sola-la-ia">¿Cómo decidir qué puede hacer sola la IA?</h2>
+      <blockquote><p><strong>Respuesta rápida:</strong> mirando dos cosas de cada decisión: qué tan clara es la respuesta y qué tan caro sale equivocarse.</p></blockquote>
+      <p>Investigadores del Centro de Investigación en Sistemas de Información del MIT (MIT CISR), Ina Sebastian, Peter Weill, Thomas Haskamp y Jan vom Brocke, propusieron una matriz de decisiones para IA después de entrevistar a 30 directivos. MIT Sloan la reseñó el 22 de septiembre de 2026, en una nota de Beth Stackpole. Cruza dos preguntas:</p>
+      <ul><li><strong>Ambigüedad:</strong> ¿los datos dan una respuesta clara en la que la gente está de acuerdo, o caben varias lecturas?</li><li><strong>Riesgo:</strong> si la decisión sale mal, ¿se corrige fácil o tiene un costo grande y difícil de reversar?</li></ul>
+      <p>Con eso salen cuatro tipos de decisión:</p>
+      <ul><li><strong>Rutinarias</strong> (poca ambigüedad, poco riesgo): buenas candidatas para automatizar, con personas cerca mientras se gana confianza.</li><li><strong>Con consecuencias</strong> (poca ambigüedad, mucho riesgo): la IA puede ejecutar, pero las personas vigilan y manejan las excepciones.</li><li><strong>Exploratorias</strong> (mucha ambigüedad, poco riesgo): sirven para probar ideas, con alguien que corrija antes de que el error crezca.</li><li><strong>Estratégicas</strong> (mucha ambigüedad, mucho riesgo): lideran las personas; la IA aporta análisis.</li></ul>
+      <p>En las cuatro, dicen los autores, la supervisión humana sigue siendo necesaria. El ejemplo de la nota es una empresa de telecomunicaciones de Nueva Zelanda que exige que cualquier decisión sobre precios pase por una persona y que cada agente de IA tenga un responsable con nombre propio.</p>
+      <h2 id="que-revisar-antes-de-enero">Qué revisar antes de enero</h2>
+      <p>La lista es nuestra; sale de juntar las dos lecturas:</p>
+      <ul><li><strong>Haz el inventario.</strong> Anota cada tarea que hoy hace la IA en tu empresa, aunque sea un asistente que responde correos o resume documentos.</li><li><strong>Ubica cada tarea en la matriz.</strong> ¿Es clara la respuesta? ¿Cuánto cuesta equivocarse?</li><li><strong>Separa leer de actuar.</strong> Para cada tarea, pregunta si la IA solo propone o si también envía, paga, aprueba o cambia datos. Lo segundo pide más control.</li><li><strong>Mira qué lee.</strong> Si la IA procesa correos, facturas o páginas de terceros, trata ese contenido como dato y no como orden. Una acción que salga de ahí debería pasar por una persona.</li><li><strong>Ponle dueño a cada tarea.</strong> Una persona con nombre que revise cómo va, corrija y decida cuándo darle más o menos libertad.</li><li><strong>Suelta de a poco.</strong> La autonomía se gana con resultados revisados, igual que con alguien nuevo en el equipo.</li></ul>
+      <p>La pregunta útil para 2027 no es dónde más se puede usar IA. Es qué decisiones toca y quién responde por ellas.</p>
+      <h2 id="fuentes">Fuentes</h2>
+      <ul><li>Diego Ospina Henao, "Prompt injection, nuevo riesgo a las empresas", <em>La República</em> (Colombia), 19 de diciembre de 2026 (página no visible en PressReader). Declaraciones de Rafael Alberto Méndez Romero, Universidad del Rosario.</li><li>Beth Stackpole, "A framework for determining when AI can make decisions", MIT Sloan, Ideas Made to Matter, 22 de septiembre de 2026. <a href="https://mitsloan.mit.edu/ideas-made-to-matter/a-framework-determining-when-ai-can-make-decisions">mitsloan.mit.edu</a>. Reseña de la investigación "Designing Decision Rights for AI", de Ina Sebastian, Peter Weill, Thomas Haskamp y Jan vom Brocke (MIT CISR).</li></ul>
+    </div>
+  </div>
+
+  <section class="post-cta">
+    <div class="wrap">
+      <div class="reticula" aria-hidden="true"></div>
+      <div class="celdas" aria-hidden="true"><span class="fn" style="--s:88px"><b>fn</b></span><span class="cell-next"></span></div>
+      <h2>¿Esto le está pasando a tu operación?</h2>
+      <p class="lead">La primera charla no se cobra.</p>
+      <a class="btn" href="/#contacto">Hablemos del problema <svg class="chev" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M0 0H5.2L14 9L5.2 18H0L8.8 9Z"/></svg></a>
+      <p class="volver"><a href="/blog/">← Todas las entradas</a></p>
+    </div>
+  </section>
+</main>
+<footer class="pie">
+  <div class="pie-in">
+  <span>&copy; 2026 <a class="wm" href="/" aria-label="freaknerd">freaknerd<i></i></a></span>
+  <span class="foot-links">
+    <a href="/blog/feed.xml">RSS</a>
+    <a href="https://instagram.com/freaknerd.co" target="_blank" rel="noopener noreferrer">@freaknerd.co</a>
+    <a href="mailto:contacto@freaknerd.co">contacto@freaknerd.co</a>
+  </span>
+  </div>
+</footer>
+</body>
+</html>
